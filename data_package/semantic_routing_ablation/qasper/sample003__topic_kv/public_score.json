@@ -1,0 +1,37 @@
+{
+  "sample_index": 3,
+  "sample_id": "8fa5af6a36dd0b6b73900b2ec6f6e43a652a3e7d2b827a58",
+  "source_index": 7,
+  "source_order": 3,
+  "length": 4369,
+  "answers": [
+    "CNN/DailyMail news highlights, New York Times Annotated Corpus, XSum",
+    "the CNN/DailyMail news highlights dataset BIBREF24, the New York Times Annotated Corpus (NYT; BIBREF25), XSum BIBREF22"
+  ],
+  "input": "What are the datasets used for evaluation?",
+  "original_prompt_tokens": 6521,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample003_8fa5af6a36dd0b6b73900b2ec6f6e43a652a3e7d2b827a58.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The datasets used for evaluation are CNN/DailyMail, NYT, and XSum.",
+  "seconds": 98.7370855808258,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.35714285714285715,
+  "normalized_prediction": "the datasets used for evaluation are cnn dailymail nyt and xsum",
+  "normalized_answers": [
+    "cnn dailymail news highlights new york times annotated corpus xsum",
+    "the cnn dailymail news highlights dataset bibref24 the new york times annotated corpus nyt bibref25 xsum bibref22"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.2608695652173913
+}

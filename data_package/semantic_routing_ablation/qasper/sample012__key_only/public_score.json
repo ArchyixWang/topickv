@@ -1,0 +1,37 @@
+{
+  "sample_index": 12,
+  "sample_id": "d426a2d42f3dffc8771498ba64ed0e383b91939398e83dce",
+  "source_index": 19,
+  "source_order": 15,
+  "length": 4512,
+  "answers": [
+    "SVM with unigram, bigram, and trigram features, SVM with average word embedding, SVM with average transformed word embeddings, CNN, ecurrent Convolutional Neural Networks, SVM and deep learning models with comment information",
+    "SVM with unigram, bigram, trigram features, with average word embedding, with average transformed word embeddings, CNN and RCNN, SVM, CNN, RCNN with comment information"
+  ],
+  "input": "What are the baselines?",
+  "original_prompt_tokens": 5900,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample012_d426a2d42f3dffc8771498ba64ed0e383b91939398e83dce.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The baselines include SVM with unigram, bigram, and trigram features, SVM with average word embedding, SVM with average transformed word embeddings, CNN, RCNN, and variations of these models with comment information.",
+  "seconds": 129.09094882011414,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.7999999999999999,
+  "normalized_prediction": "the baselines include svm with unigram bigram and trigram features svm with average word embedding svm with average transformed word embeddings cnn rcnn and variations of these models with comment information",
+  "normalized_answers": [
+    "svm with unigram bigram and trigram features svm with average word embedding svm with average transformed word embeddings cnn ecurrent convolutional neural networks svm and deep learning models with comment information",
+    "svm with unigram bigram trigram features with average word embedding with average transformed word embeddings cnn and rcnn svm cnn rcnn with comment information"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.8148148148148148
+}

@@ -1,0 +1,37 @@
+{
+  "sample_index": 11,
+  "sample_id": "159a474e0a7155a2d0b984cbb5215cdc853d721605b90154",
+  "source_index": 18,
+  "source_order": 14,
+  "length": 3604,
+  "answers": [
+    "a regularization term associated with neutral features, the maximum entropy of class distribution regularization term, the KL divergence between reference and predicted class distribution",
+    "a regularization term associated with neutral features,  the maximum entropy of class distribution, KL divergence between reference and predicted class distribution"
+  ],
+  "input": "What are the three regularization terms?",
+  "original_prompt_tokens": 5003,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample011_159a474e0a7155a2d0b984cbb5215cdc853d721605b90154.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "1. Regularization term associated with neutral features  \n2. Maximum entropy of class distribution regularization term  \n3. KL divergence between reference and predicted class distribution",
+  "seconds": 93.53626799583435,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.875,
+  "normalized_prediction": "1 regularization term associated with neutral features 2 maximum entropy of class distribution regularization term 3 kl divergence between reference and predicted class distribution",
+  "normalized_answers": [
+    "a regularization term associated with neutral features the maximum entropy of class distribution kl divergence between reference and predicted class distribution",
+    "a regularization term associated with neutral features the maximum entropy of class distribution regularization term the kl divergence between reference and predicted class distribution"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.9333333333333333
+}

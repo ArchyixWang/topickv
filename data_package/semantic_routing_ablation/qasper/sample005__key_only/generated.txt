@@ -1,0 +1,1 @@
+The ensemble method works by averaging the predictions from selected single models, choosing the best performing models iteratively.

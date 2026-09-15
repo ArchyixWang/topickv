@@ -1,0 +1,35 @@
+{
+  "sample_index": 1,
+  "sample_id": "41e27260a12cc40a778f8c1ba8bf643ee655871a458e5e1c",
+  "source_index": 4,
+  "source_order": 4,
+  "length": 6250,
+  "answers": [
+    "The sides of the fuselage are sloped to create a conical section when the fuselage is formed."
+  ],
+  "input": "Why is it important for the sides of the fuselage to be sloped (tumbled home)?",
+  "original_prompt_tokens": 7617,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/multifieldqa_en/sample001_41e27260a12cc40a778f8c1ba8bf643ee655871a458e5e1c.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "To form a conical fuselage section, which allows the longerons to lie flat when the fuselage is assembled.",
+  "seconds": 127.83652830123901,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.5714285714285715,
+  "normalized_prediction": "to form a conical fuselage section which allows the longerons to lie flat when the fuselage is assembled",
+  "normalized_answers": [
+    "the sides of the fuselage are sloped to create a conical section when the fuselage is formed"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.5
+}

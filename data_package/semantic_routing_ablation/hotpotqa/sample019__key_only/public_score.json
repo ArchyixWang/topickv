@@ -1,0 +1,35 @@
+{
+  "sample_index": 19,
+  "sample_id": "c274ce731f680eb107c70386e2e341615378165ecc22799e",
+  "source_index": 175,
+  "source_order": 175,
+  "length": 4660,
+  "answers": [
+    "Ten Walls"
+  ],
+  "input": "What Lithuanian producer is best known for a song that was one of the most popular songs in Ibiza in 2014?",
+  "original_prompt_tokens": 6760,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/hotpotqa/sample019_c274ce731f680eb107c70386e2e341615378165ecc22799e.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "Ten Walls",
+  "seconds": 83.24597883224487,
+  "score": 1,
+  "metric": "contains_normalized_answer",
+  "token_f1": 1.0,
+  "normalized_prediction": "ten walls",
+  "normalized_answers": [
+    "ten walls"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 1.0
+}

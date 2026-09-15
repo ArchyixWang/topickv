@@ -1,0 +1,35 @@
+{
+  "sample_index": 15,
+  "sample_id": "3acb0cc0a04a3f71078ee120e1b7ca4f089548b7cc8a8056",
+  "source_index": 154,
+  "source_order": 154,
+  "length": 4374,
+  "answers": [
+    "Drunter und Drüber is a multiplayer board game invented by Klaus Teuber"
+  ],
+  "input": "Were the board games, Clans and Drunter und Drüber, both created by Leo Colovini?",
+  "original_prompt_tokens": 6297,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/hotpotqa/sample015_3acb0cc0a04a3f71078ee120e1b7ca4f089548b7cc8a8056.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "No.",
+  "seconds": 76.00970935821533,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.0,
+  "normalized_prediction": "no",
+  "normalized_answers": [
+    "drunter und dr ber is a multiplayer board game invented by klaus teuber"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.0
+}

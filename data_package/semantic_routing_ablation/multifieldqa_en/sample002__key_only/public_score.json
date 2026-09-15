@@ -1,0 +1,35 @@
+{
+  "sample_index": 2,
+  "sample_id": "e02f6a69d7b2a96a3aa6cd84a9189c2d552f6fb089f216e1",
+  "source_index": 7,
+  "source_order": 7,
+  "length": 2292,
+  "answers": [
+    "Vice Admiral."
+  ],
+  "input": "What was Hugh H. Goodwin's rank in the United States Navy?",
+  "original_prompt_tokens": 3148,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/multifieldqa_en/sample002_e02f6a69d7b2a96a3aa6cd84a9189c2d552f6fb089f216e1.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "Vice Admiral",
+  "seconds": 36.233078956604004,
+  "score": 1,
+  "metric": "contains_normalized_answer",
+  "token_f1": 1.0,
+  "normalized_prediction": "vice admiral",
+  "normalized_answers": [
+    "vice admiral"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 1.0
+}

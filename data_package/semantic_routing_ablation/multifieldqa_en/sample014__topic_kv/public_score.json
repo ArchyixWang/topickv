@@ -1,0 +1,35 @@
+{
+  "sample_index": 14,
+  "sample_id": "33bfe67a3d40e71a5e5351ea5db4ea55df61a018d071074b",
+  "source_index": 32,
+  "source_order": 32,
+  "length": 6340,
+  "answers": [
+    "The baseline is used as a reference for the mid point of the firewall for the developed side panel."
+  ],
+  "input": "What is the purpose of the baseline in the layout procedure?",
+  "original_prompt_tokens": 7744,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/multifieldqa_en/sample014_33bfe67a3d40e71a5e5351ea5db4ea55df61a018d071074b.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The baseline serves as a reference for the mid-point of the firewall for the developed side panel.",
+  "seconds": 123.7749137878418,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.918918918918919,
+  "normalized_prediction": "the baseline serves as a reference for the mid point of the firewall for the developed side panel",
+  "normalized_answers": [
+    "the baseline is used as a reference for the mid point of the firewall for the developed side panel"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.7692307692307692
+}

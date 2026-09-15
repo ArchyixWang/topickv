@@ -1,0 +1,35 @@
+{
+  "sample_index": 4,
+  "sample_id": "470018af720bc15decf8f7a9643250c9a6548c8efeb394cd",
+  "source_index": 15,
+  "source_order": 15,
+  "length": 2085,
+  "answers": [
+    "Jacob C. Landau."
+  ],
+  "input": "Who was Brooksley Elizabeth's first husband?",
+  "original_prompt_tokens": 2866,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/multifieldqa_en/sample004_470018af720bc15decf8f7a9643250c9a6548c8efeb394cd.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "Jacob C. Landau",
+  "seconds": 35.19545078277588,
+  "score": 1,
+  "metric": "contains_normalized_answer",
+  "token_f1": 1.0,
+  "normalized_prediction": "jacob c landau",
+  "normalized_answers": [
+    "jacob c landau"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 1.0
+}

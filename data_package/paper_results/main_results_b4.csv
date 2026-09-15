@@ -1,0 +1,6 @@
+method,qasper_f1,2wikimqa_f1,hotpotqa_f1,multifieldqa_en_f1,macro_f1,cpu_kv_rows,retrieval_seconds
+Full Attention,46.37,27.86,65.46,67.25,51.73,,
+Naive Offload,46.37,27.86,67.13,67.25,52.15,11380140,
+MagicPIG,19.50,18.69,52.69,51.82,35.67,43582,
+HNSW,46.85,32.86,62.13,66.48,52.08,30658,2.31
+TopicKV,46.38,32.86,62.13,66.76,52.03,29221,9.85

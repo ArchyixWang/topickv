@@ -1,0 +1,35 @@
+{
+  "sample_index": 6,
+  "sample_id": "fe6e5087f91071369646d9d868d784a290d0d13013292b61",
+  "source_index": 10,
+  "source_order": 6,
+  "length": 3185,
+  "answers": [
+    "Friends TV sitcom, Facebook messenger chats"
+  ],
+  "input": "What are the sources of the datasets?",
+  "original_prompt_tokens": 4517,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample006_fe6e5087f91071369646d9d868d784a290d0d13013292b61.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The datasets are sourced from the scripts of the Friends TV sitcom and Facebook messenger chats.",
+  "seconds": 69.80151176452637,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.5454545454545454,
+  "normalized_prediction": "the datasets are sourced from the scripts of the friends tv sitcom and facebook messenger chats",
+  "normalized_answers": [
+    "friends tv sitcom facebook messenger chats"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.631578947368421
+}

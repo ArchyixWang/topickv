@@ -1,0 +1,35 @@
+{
+  "sample_index": 9,
+  "sample_id": "4d6aafffd109cb61fd543f44bda770fda0cf1e1c3798548b",
+  "source_index": 114,
+  "source_order": 114,
+  "length": 3326,
+  "answers": [
+    "Albert Park"
+  ],
+  "input": "1956 Night Series Cup games were played at what inner suburb of Melbourne that is 3km south of Melbourne's central business district?",
+  "original_prompt_tokens": 4704,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/hotpotqa/sample009_4d6aafffd109cb61fd543f44bda770fda0cf1e1c3798548b.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "Albert Park",
+  "seconds": 54.79034686088562,
+  "score": 1,
+  "metric": "contains_normalized_answer",
+  "token_f1": 1.0,
+  "normalized_prediction": "albert park",
+  "normalized_answers": [
+    "albert park"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 1.0
+}

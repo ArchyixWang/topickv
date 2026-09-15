@@ -1,0 +1,37 @@
+{
+  "sample_index": 8,
+  "sample_id": "bae15e10e0f414a92fb0e943871ed25c3fc16183a3028012",
+  "source_index": 12,
+  "source_order": 8,
+  "length": 2327,
+  "answers": [
+    "IMDb dataset of movie reviews",
+    "IMDb"
+  ],
+  "input": "What sentiment analysis dataset is used?",
+  "original_prompt_tokens": 3349,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample008_bae15e10e0f414a92fb0e943871ed25c3fc16183a3028012.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The sentiment analysis dataset used is the IMDb dataset.",
+  "seconds": 46.57949233055115,
+  "score": 1,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.2857142857142857,
+  "normalized_prediction": "the sentiment analysis dataset used is the imdb dataset",
+  "normalized_answers": [
+    "imdb",
+    "imdb dataset of movie reviews"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.3333333333333333
+}

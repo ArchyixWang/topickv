@@ -1,0 +1,35 @@
+{
+  "sample_index": 9,
+  "sample_id": "43279ddf85ada1b163aa1b316a4df1418957058206501c26",
+  "source_index": 14,
+  "source_order": 10,
+  "length": 3445,
+  "answers": [
+    "No"
+  ],
+  "input": "Did they experiment with this new dataset?",
+  "original_prompt_tokens": 4716,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample009_43279ddf85ada1b163aa1b316a4df1418957058206501c26.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "Yes.",
+  "seconds": 54.90294885635376,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.0,
+  "normalized_prediction": "yes",
+  "normalized_answers": [
+    "no"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.0
+}

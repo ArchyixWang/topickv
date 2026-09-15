@@ -1,0 +1,1 @@
+The learning rate increases with the transition probability in the static agent.

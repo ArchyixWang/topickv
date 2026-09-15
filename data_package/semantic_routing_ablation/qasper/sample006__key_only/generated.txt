@@ -1,0 +1,1 @@
+The datasets are sourced from the scripts of the Friends TV sitcom and Facebook messenger chats.

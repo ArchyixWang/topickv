@@ -1,0 +1,35 @@
+{
+  "sample_index": 16,
+  "sample_id": "0d02726cbaab0fbd2e84b7537550154e8aa96f81abb2864b",
+  "source_index": 27,
+  "source_order": 27,
+  "length": 4141,
+  "answers": [
+    "yes"
+  ],
+  "input": "Are both Open Mobile and Primestar located in the same country?",
+  "original_prompt_tokens": 6118,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/2wikimqa/sample016_0d02726cbaab0fbd2e84b7537550154e8aa96f81abb2864b.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "No.",
+  "seconds": 73.70172429084778,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.0,
+  "normalized_prediction": "no",
+  "normalized_answers": [
+    "yes"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.0
+}

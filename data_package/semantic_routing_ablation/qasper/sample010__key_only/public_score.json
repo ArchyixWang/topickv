@@ -1,0 +1,35 @@
+{
+  "sample_index": 10,
+  "sample_id": "1614ea21f8d039debfc655015f8133d0ef220837804ddf62",
+  "source_index": 17,
+  "source_order": 13,
+  "length": 3708,
+  "answers": [
+    "RNN-based NMT model, Transformer-NMT"
+  ],
+  "input": "what NMT models did they compare with?",
+  "original_prompt_tokens": 5119,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample010_1614ea21f8d039debfc655015f8133d0ef220837804ddf62.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "RNN-based NMT, Transformer-NMT, and SMT models.",
+  "seconds": 76.02031922340393,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.7142857142857143,
+  "normalized_prediction": "rnn based nmt transformer nmt and smt models",
+  "normalized_answers": [
+    "rnn based nmt model transformer nmt"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.6
+}

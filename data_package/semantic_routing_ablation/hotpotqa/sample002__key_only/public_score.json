@@ -1,0 +1,35 @@
+{
+  "sample_index": 2,
+  "sample_id": "3a75aba6bc2496016339474aef28ffdc9dbebdc00ccc166b",
+  "source_index": 22,
+  "source_order": 22,
+  "length": 3766,
+  "answers": [
+    "Long Island"
+  ],
+  "input": "Oak Beach, New York and Great South Bay are both situated between what same island?",
+  "original_prompt_tokens": 5345,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/hotpotqa/sample002_3a75aba6bc2496016339474aef28ffdc9dbebdc00ccc166b.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "Jones Beach Island",
+  "seconds": 64.69366145133972,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.4,
+  "normalized_prediction": "jones beach island",
+  "normalized_answers": [
+    "long island"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.4
+}

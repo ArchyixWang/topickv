@@ -1,0 +1,31 @@
+{
+  "dataset_name": "THUDM/LongBench",
+  "task": "2wikimqa",
+  "split": "test",
+  "num_loaded_samples": 200,
+  "start_index": 0,
+  "scan_samples": 200,
+  "exclude_indices": [],
+  "strategies": [
+    {
+      "name": "topic_kv",
+      "scheduler": "topic_shared_guarded_mips_f050",
+      "candidate_multiplier": 4,
+      "max_retrieved_tokens": 0
+    },
+    {
+      "name": "key_only",
+      "scheduler": "topic_shared_fixed_radius_a05",
+      "candidate_multiplier": 4,
+      "max_retrieved_tokens": 0
+    }
+  ],
+  "max_prompt_tokens": 7800,
+  "dtype": "bfloat16",
+  "topic_leaf_size": 64,
+  "topic_max_region_size": 256,
+  "topic_scan_fraction": 0.25,
+  "topic_fallback_fraction": 0.5,
+  "topic_length_penalty": 0.05,
+  "resume": false
+}

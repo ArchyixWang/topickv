@@ -1,0 +1,35 @@
+{
+  "sample_index": 6,
+  "sample_id": "37022dee1597491021c2aa7522276a600eb0dd316f12cbb6",
+  "source_index": 11,
+  "source_order": 11,
+  "length": 3596,
+  "answers": [
+    "Marie of Hohenstaufen"
+  ],
+  "input": "Who is the paternal grandmother of Marie Of Brabant, Queen Of France?",
+  "original_prompt_tokens": 5707,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/2wikimqa/sample006_37022dee1597491021c2aa7522276a600eb0dd316f12cbb6.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "Margaret of Brabant",
+  "seconds": 72.65468168258667,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.3333333333333333,
+  "normalized_prediction": "margaret of brabant",
+  "normalized_answers": [
+    "marie of hohenstaufen"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.3333333333333333
+}

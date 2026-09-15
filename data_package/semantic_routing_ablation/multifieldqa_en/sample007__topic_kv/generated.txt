@@ -1,0 +1,1 @@
+L = 6 and L = 14 chains were used in the benchmarking.

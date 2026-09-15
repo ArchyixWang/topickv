@@ -1,0 +1,32 @@
+[
+  {
+    "strategy": "topic_kv",
+    "comparison_strategy": "topic_kv",
+    "tasks": 4,
+    "n": 80,
+    "macro_mean_longbench_score": 0.5203358047818945,
+    "macro_mean_paired_delta_vs_original": 0.0,
+    "macro_mean_paired_delta": 0.0,
+    "stratified_paired_delta_ci95_low": 0.0,
+    "stratified_paired_delta_ci95_high": 0.0,
+    "wins_vs_original": 0,
+    "ties_vs_original": 80,
+    "losses_vs_original": 0,
+    "macro_mean_retrieved_ref_reduction_vs_original": 0.0
+  },
+  {
+    "strategy": "key_only",
+    "comparison_strategy": "key_only",
+    "tasks": 4,
+    "n": 80,
+    "macro_mean_longbench_score": 0.5121612016072913,
+    "macro_mean_paired_delta_vs_original": 0.0,
+    "macro_mean_paired_delta": 0.0,
+    "stratified_paired_delta_ci95_low": 0.0,
+    "stratified_paired_delta_ci95_high": 0.0,
+    "wins_vs_original": 0,
+    "ties_vs_original": 80,
+    "losses_vs_original": 0,
+    "macro_mean_retrieved_ref_reduction_vs_original": 0.0
+  }
+]

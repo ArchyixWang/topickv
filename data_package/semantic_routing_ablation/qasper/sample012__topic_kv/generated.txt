@@ -1,0 +1,1 @@
+The baselines include SVM with unigram, bigram, and trigram features, SVM with average word embedding, SVM with average transformed word embeddings, CNN, RCNN, and variations of these models with comment information.

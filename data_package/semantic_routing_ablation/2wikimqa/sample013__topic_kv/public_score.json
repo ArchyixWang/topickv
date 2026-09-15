@@ -1,0 +1,35 @@
+{
+  "sample_index": 13,
+  "sample_id": "236eb4a8c2ba63d96ed3b6aec9ff7b00fa5e4df1173dd01c",
+  "source_index": 20,
+  "source_order": 20,
+  "length": 2782,
+  "answers": [
+    "Kristiania"
+  ],
+  "input": "Where was the place of death of Randi Monsen's father?",
+  "original_prompt_tokens": 4161,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/2wikimqa/sample013_236eb4a8c2ba63d96ed3b6aec9ff7b00fa5e4df1173dd01c.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "In Hamar.",
+  "seconds": 49.09592294692993,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.0,
+  "normalized_prediction": "in hamar",
+  "normalized_answers": [
+    "kristiania"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.0
+}

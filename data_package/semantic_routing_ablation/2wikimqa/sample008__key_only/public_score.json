@@ -1,0 +1,35 @@
+{
+  "sample_index": 8,
+  "sample_id": "ee29eb2556135405fa19a48b0abdff0aceddef7594169c33",
+  "source_index": 13,
+  "source_order": 13,
+  "length": 3432,
+  "answers": [
+    "26 April 1872"
+  ],
+  "input": "When did William Le Poer Trench's father die?",
+  "original_prompt_tokens": 5448,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/2wikimqa/sample008_ee29eb2556135405fa19a48b0abdff0aceddef7594169c33.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "1839",
+  "seconds": 67.61258459091187,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.0,
+  "normalized_prediction": "1839",
+  "normalized_answers": [
+    "26 april 1872"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.0
+}

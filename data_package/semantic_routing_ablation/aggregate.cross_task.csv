@@ -1,0 +1,3 @@
+strategy,comparison_strategy,tasks,n,macro_mean_longbench_score,macro_mean_paired_delta_vs_original,macro_mean_paired_delta,stratified_paired_delta_ci95_low,stratified_paired_delta_ci95_high,wins_vs_original,ties_vs_original,losses_vs_original,macro_mean_retrieved_ref_reduction_vs_original
+topic_kv,topic_kv,4,80,0.5203358047818945,0.0,0.0,0.0,0.0,0,80,0,0.0
+key_only,key_only,4,80,0.5121612016072913,0.0,0.0,0.0,0.0,0,80,0,0.0

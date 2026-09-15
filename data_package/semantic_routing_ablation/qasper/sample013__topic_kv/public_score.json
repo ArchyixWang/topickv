@@ -1,0 +1,35 @@
+{
+  "sample_index": 13,
+  "sample_id": "680ef767fe2a990615d0bc1cb1bf5f7d23c8766209138826",
+  "source_index": 20,
+  "source_order": 16,
+  "length": 2735,
+  "answers": [
+    "They decrease MAE in 0.34"
+  ],
+  "input": "By how much did they improve?",
+  "original_prompt_tokens": 3592,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample013_680ef767fe2a990615d0bc1cb1bf5f7d23c8766209138826.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The paper states that the multitask learning approach improved the state-of-the-art performance, but it does not specify the exact percentage or point improvement. Therefore, the answer is: **The paper does not specify the exact improvement percentage.**",
+  "seconds": 82.4798653125763,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.0,
+  "normalized_prediction": "the paper states that the multitask learning approach improved the state of the art performance but it does not specify the exact percentage or point improvement therefore the answer is the paper does not specify the exact improvement percentage",
+  "normalized_answers": [
+    "they decrease mae in 0 34"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.0
+}

@@ -1,0 +1,35 @@
+{
+  "sample_index": 0,
+  "sample_id": "3dd1ade26fd583844dd2af051d61eb20856ccc8e23abae59",
+  "source_index": 7,
+  "source_order": 7,
+  "length": 1267,
+  "answers": [
+    "Pleiospilos"
+  ],
+  "input": "Which is a flowering plant, Pueraria or Pleiospilos?",
+  "original_prompt_tokens": 2255,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/hotpotqa/sample000_3dd1ade26fd583844dd2af051d61eb20856ccc8e23abae59.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "Pleiospilos",
+  "seconds": 29.190447092056274,
+  "score": 1,
+  "metric": "contains_normalized_answer",
+  "token_f1": 1.0,
+  "normalized_prediction": "pleiospilos",
+  "normalized_answers": [
+    "pleiospilos"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 1.0
+}

@@ -1,0 +1,35 @@
+{
+  "sample_index": 17,
+  "sample_id": "d70ca68d05af951cd8ff2052095597d1b4dca557bfb0b40b",
+  "source_index": 35,
+  "source_order": 35,
+  "length": 2431,
+  "answers": [
+    "The Tevatron Collider Run II started in March 2002 and is expected to continue until the end of this decade."
+  ],
+  "input": "When did the Tevatron Collider Run II start and when is it expected to end?",
+  "original_prompt_tokens": 6850,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/multifieldqa_en/sample017_d70ca68d05af951cd8ff2052095597d1b4dca557bfb0b40b.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The Tevatron Collider Run II started in March 2002 and is expected to end at the end of this decade.",
+  "seconds": 117.2153160572052,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.9,
+  "normalized_prediction": "the tevatron collider run ii started in march 2002 and is expected to end at the end of this decade",
+  "normalized_answers": [
+    "the tevatron collider run ii started in march 2002 and is expected to continue until the end of this decade"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.8888888888888888
+}

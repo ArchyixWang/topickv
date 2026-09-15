@@ -1,0 +1,35 @@
+{
+  "sample_index": 0,
+  "sample_id": "41ac2a4beb0af8f58d01863a62b90692f7c7d74b5e3a58d9",
+  "source_index": 0,
+  "source_order": 0,
+  "length": 4696,
+  "answers": [
+    "Ozalj"
+  ],
+  "input": "Where was the wife of Francis I Rákóczi born?",
+  "original_prompt_tokens": 7346,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/2wikimqa/sample000_41ac2a4beb0af8f58d01863a62b90692f7c7d74b5e3a58d9.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "In Gyulafehérvár, Transylvania.",
+  "seconds": 105.25828838348389,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.0,
+  "normalized_prediction": "in gyulafeh rv r transylvania",
+  "normalized_answers": [
+    "ozalj"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.0
+}

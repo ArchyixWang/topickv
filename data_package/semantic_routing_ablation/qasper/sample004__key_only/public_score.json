@@ -1,0 +1,35 @@
+{
+  "sample_index": 4,
+  "sample_id": "5f00d4f6e62f4b99484eb78491f803f8143cc1b13ad33816",
+  "source_index": 8,
+  "source_order": 4,
+  "length": 2189,
+  "answers": [
+    "GM$\\_$KL achieves better correlation than existing approaches for various metrics on SCWS dataset."
+  ],
+  "input": "How does this approach compare to other WSD approaches employing word embeddings?",
+  "original_prompt_tokens": 3416,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample004_5f00d4f6e62f4b99484eb78491f803f8143cc1b13ad33816.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The proposed approach outperforms existing WSD approaches on benchmark datasets.",
+  "seconds": 50.227651834487915,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.25,
+  "normalized_prediction": "the proposed approach outperforms existing wsd approaches on benchmark datasets",
+  "normalized_answers": [
+    "gm kl achieves better correlation than existing approaches for various metrics on scws dataset"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.27272727272727276
+}

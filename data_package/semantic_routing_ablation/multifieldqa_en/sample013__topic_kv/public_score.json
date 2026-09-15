@@ -1,0 +1,35 @@
+{
+  "sample_index": 13,
+  "sample_id": "1f3b1e37c3d2ead7ab4fe7dd9d5cddd55b2c76d28e6bfc86",
+  "source_index": 31,
+  "source_order": 31,
+  "length": 2554,
+  "answers": [
+    "The authors used simulated data and real data from a wireless MISO channel."
+  ],
+  "input": "What types of data did the authors use in their experiments?",
+  "original_prompt_tokens": 6501,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/multifieldqa_en/sample013_1f3b1e37c3d2ead7ab4fe7dd9d5cddd55b2c76d28e6bfc86.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The authors used simulated and real data.",
+  "seconds": 85.5028030872345,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.7000000000000001,
+  "normalized_prediction": "the authors used simulated and real data",
+  "normalized_answers": [
+    "the authors used simulated data and real data from a wireless miso channel"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.7058823529411764
+}

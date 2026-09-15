@@ -1,0 +1,35 @@
+{
+  "sample_index": 2,
+  "sample_id": "072d3de1a7122730a13a31db3eede4113af2d920814f0aaa",
+  "source_index": 6,
+  "source_order": 2,
+  "length": 4263,
+  "answers": [
+    "Answer with content missing: (Evaluation Metrics section) Precision, Recall, F1-scores, Strict match, METEOR, ROUGE-2"
+  ],
+  "input": "What type of evaluation is proposed for this task?",
+  "original_prompt_tokens": 5681,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample002_072d3de1a7122730a13a31db3eede4113af2d920814f0aaa.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "Evaluation protocol and baseline.",
+  "seconds": 71.67087197303772,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.1,
+  "normalized_prediction": "evaluation protocol and baseline",
+  "normalized_answers": [
+    "answer with content missing evaluation metrics section precision recall f1 scores strict match meteor rouge 2"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.11111111111111112
+}

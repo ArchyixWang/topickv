@@ -1,0 +1,9 @@
+task,strategy,comparison_strategy,n,mean_longbench_score,mean_paired_delta,mean_paired_delta_vs_original,paired_delta_ci95_low,paired_delta_ci95_high,wins_vs_original,ties_vs_original,losses_vs_original,retrieved_ref_reduction_vs_original
+qasper,topic_kv,topic_kv,20,0.46383698013796276,0.0,0.0,0.0,0.0,0,20,0,0.0
+qasper,key_only,key_only,20,0.4644719007728834,0.0,0.0,0.0,0.0,0,20,0,0.0
+2wikimqa,topic_kv,topic_kv,20,0.32857142857142857,0.0,0.0,0.0,0.0,0,20,0,0.0
+2wikimqa,key_only,key_only,20,0.29523809523809524,0.0,0.0,0.0,0.0,0,20,0,0.0
+hotpotqa,topic_kv,topic_kv,20,0.6213095238095239,0.0,0.0,0.0,0.0,0,20,0,0.0
+hotpotqa,key_only,key_only,20,0.6213095238095239,0.0,0.0,0.0,0.0,0,20,0,0.0
+multifieldqa_en,topic_kv,topic_kv,20,0.6676252866086626,0.0,0.0,0.0,0.0,0,20,0,0.0
+multifieldqa_en,key_only,key_only,20,0.6676252866086626,0.0,0.0,0.0,0.0,0,20,0,0.0

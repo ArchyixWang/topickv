@@ -1,0 +1,744 @@
+﻿benchmark,budget,method,sample_index,sample_id,source_index,score,metric,token_f1,generated,answers_json,original_prompt_tokens,prompt_truncated,offload_ratio,top_k_per_head,candidate_multiplier,max_retrieved_tokens,scheduler,retrieved_refs,selected_refs,budget_mismatches,min_selected,max_selected,candidate_refs,min_candidates,max_candidates,retrieval_seconds,decode_seconds,artifact_path
+gsm8k,1,magicpig_l8_k90,0,gsm8k:test:0,0,0.0,gsm8k_pass_at_1,0.0,"Janet sells 48 clips in April and half as many in May, which is 48/2 = 24 clips. So, the total number of clips she sold in April and May is 48 + 24 = 72 clips. 
+
+Since she sells each clip for $2, the total amount she makes is 72 * $2 = $144. 
+
+Answer: Natalia made $144 at the farmers' market every day.","[""18""]",1333,False,0.9,1,4,0,magicpig_l8_k90,117156,117504,0,1,1,0,,,229.8948601190932,240.3256085650064,gsm8k/b1/sample000__magicpig_l8_k90/public_score.json
+gsm8k,1,topic_guarded_f050,0,gsm8k:test:0,0,1.0,gsm8k_pass_at_1,0.03773584905660378,"Janet’s ducks lay 16 eggs per day.  
+She eats 3 eggs for breakfast.  
+She uses 4 eggs for muffins.  
+
+So, the number of eggs she sells is:  
+16 - 3 - 4 = 9 eggs.  
+
+She sells each egg for $2.  
+
+Therefore, her daily earnings at the farmers' market are:  
+9 × $2 = $18.  
+
+#### 18","[""18""]",1333,False,0.9,1,4,0,topic_shared_guarded_mips_f050,60428,107136,0,1,1,428544,4,4,105.36650011828169,113.88018843112513,gsm8k/b1/sample000__topic_guarded_f050/public_score.json
+gsm8k,1,magicpig_l8_k90,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.047619047619047616,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt of white fiber.  
+
+So, the total number of bolts is:  
+$ 2 + 1 = 3 $ bolts.  
+
+Answer: 3 bolts.","[""3""]",1295,False,0.9,1,4,0,magicpig_l8_k90,80400,80640,0,1,1,0,,,158.2241301187314,165.37701539113186,gsm8k/b1/sample001__magicpig_l8_k90/public_score.json
+gsm8k,1,topic_guarded_f050,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.05555555555555556,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt.  
+So, the total number of bolts is $ 2 + 1 = 3 $.  
+#### 3","[""3""]",1295,False,0.9,1,4,0,topic_shared_guarded_mips_f050,38515,69120,0,1,1,276480,4,4,65.57500108447857,71.04622462298721,gsm8k/b1/sample001__topic_guarded_f050/public_score.json
+gsm8k,1,magicpig_l8_k90,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh bought the house for $80,000 and spent $50,000 on repairs, so his total investment was:
+
+$$
+80,000 + 50,000 = 130,000
+$$
+
+The value of the house increased by 150%, so the increase in value is:
+
+$$
+150\% \text{ of } 80,000 = 1.5 \times 80,000 = 120,000
+$$
+
+The new value of the house is:
+
+$$
+80,000 + 120,000 = 200,000
+$$
+
+Josh's profit is the difference between the selling price and his total investment:
+
+$$
+200,000 - 130,000","[""70000""]",1326,False,0.9,1,4,0,magicpig_l8_k90,219400,220032,0,1,1,0,,,430.1649464580696,449.5476382111665,gsm8k/b1/sample002__magicpig_l8_k90/public_score.json
+gsm8k,1,topic_guarded_f050,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh bought the house for $80,000 and spent $50,000 on repairs, so his total investment was:
+
+$$
+80,000 + 50,000 = 130,000
+$$
+
+The value of the house increased by 150%, so the increase in value is:
+
+$$
+150\% \text{ of } 80,000 = \frac{150}{100} \times 80,000 = 1.5 \times 80,000 = 120,000
+$$
+
+So the new value of the house is:
+
+$$
+80,000 + 120,000 = 200,000
+$$
+
+Josh's profit is the new value of the house minus","[""70000""]",1326,False,0.9,1,4,0,topic_shared_guarded_mips_f050,122020,220032,0,1,1,880128,4,4,218.78120510233566,236.16126693203114,gsm8k/b1/sample002__topic_guarded_f050/public_score.json
+gsm8k,1,magicpig_l8_k90,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.03076923076923077,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+$$ 3 \text{ sprints} \times 3 \text{ times} = 9 \text{ sprints} $$
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+$$ 9 \text{ sprints} \times 60 \text{ meters} = 540 \text{ meters} $$
+
+**Answer: 540 meters**","[""540""]",1304,False,0.9,1,4,0,magicpig_l8_k90,143575,144000,0,1,1,0,,,281.1384096792899,293.84668332594447,gsm8k/b1/sample003__magicpig_l8_k90/public_score.json
+gsm8k,1,topic_guarded_f050,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.03636363636363636,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+3 sprints × 3 times = 9 sprints  
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+9 sprints × 60 meters = 540 meters  
+
+#### 540","[""540""]",1304,False,0.9,1,4,0,topic_shared_guarded_mips_f050,57633,102528,0,1,1,410112,4,4,97.3944260426797,105.48013080703095,gsm8k/b1/sample003__topic_guarded_f050/public_score.json
+gsm8k,16,magicpig_l8_k90,0,gsm8k:test:0,0,0.0,gsm8k_pass_at_1,0.0,"Janet sells 48 clips in April and half as many in May, which is 48/2 = 24 clips. So, the total number of clips she sold in April and May is 48 + 24 = 72 clips.
+
+Janet earns $2 per clip, so her total earnings are 72 * 2 = $144.
+
+Answer: Janet makes $144 every day at the farmers' market.","[""18""]",1333,False,0.9,16,4,0,magicpig_l8_k90,1666522,1787904,0,16,16,0,,,225.86379533121362,234.58282605186105,gsm8k/b16/sample000__magicpig_l8_k90/public_score.json
+gsm8k,16,topic_guarded_f050,0,gsm8k:test:0,0,1.0,gsm8k_pass_at_1,0.0392156862745098,"Janet’s ducks lay 16 eggs per day.  
+She eats 3 eggs for breakfast.  
+She uses 4 eggs for muffins.  
+So, the number of eggs she sells is $ 16 - 3 - 4 = 9 $ eggs.  
+She sells each egg for $2, so her daily earnings are $ 9 \times 2 = 18 $ dollars.  
+#### 18","[""18""]",1333,False,0.9,16,4,0,topic_shared_guarded_mips_f050,1106642,1658880,0,16,16,6635520,64,64,117.67145891627297,125.77222312102094,gsm8k/b16/sample000__topic_guarded_f050/public_score.json
+gsm8k,16,magicpig_l8_k90,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.04878048780487806,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt of white fiber.  
+
+So, the total number of bolts is:  
+$ 2 + 1 = 3 $ bolts.  
+
+Answer: 3","[""3""]",1295,False,0.9,16,4,0,magicpig_l8_k90,1166014,1253376,0,16,16,0,,,158.78623728547245,164.9068661320489,gsm8k/b16/sample001__magicpig_l8_k90/public_score.json
+gsm8k,16,topic_guarded_f050,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.05128205128205127,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt of white fiber.  
+So, the total number of bolts is $ 2 + 1 = 3 $.  
+#### 3","[""3""]",1295,False,0.9,16,4,0,topic_shared_guarded_mips_f050,799046,1161216,0,16,16,4644864,64,64,76.99972563795745,82.63102310313843,gsm8k/b16/sample001__topic_guarded_f050/public_score.json
+gsm8k,16,magicpig_l8_k90,2,gsm8k:test:2,2,1.0,gsm8k_pass_at_1,0.0,"Josh spent a total of $80,000 (purchase price) + $50,000 (repairs) = $130,000.  
+
+The value of the house increased by 150%, so the increase in value is:  
+$80,000 × 150% = $120,000.  
+
+Thus, the new value of the house is:  
+$80,000 + $120,000 = $200,000.  
+
+Josh's profit is:  
+$200,000 (selling price) - $130,000 (total cost) = $70,000.  
+
+**Answer: Josh made a profit of $70,000.**","[""70000""]",1326,False,0.9,16,4,0,magicpig_l8_k90,3074751,3299328,0,16,16,0,,,416.13530583656393,431.9109145149123,gsm8k/b16/sample002__magicpig_l8_k90/public_score.json
+gsm8k,16,topic_guarded_f050,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh initially spent $80,000 to buy the house and then spent an additional $50,000 on repairs, for a total cost of:  
+$80,000 + $50,000 = $130,000.
+
+The value of the house increased by 150% of the original value.  
+The original value of the house was $80,000, so the increase in value is:  
+150% of $80,000 = $1.5 \times 80,000 = $120,000.
+
+This means the new value of the house is:  
+$80,000 + $120,000 = $200,000.
+
+Josh's profit is the final value of the house minus his total cost:  
+$","[""70000""]",1326,False,0.9,16,4,0,topic_shared_guarded_mips_f050,2433144,3520512,0,16,16,14082048,64,64,244.32113349321298,261.3768537270371,gsm8k/b16/sample002__topic_guarded_f050/public_score.json
+gsm8k,16,magicpig_l8_k90,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.03125,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+$$ 3 \text{ sprints} \times 3 \text{ times} = 9 \text{ sprints} $$
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+$$ 9 \text{ sprints} \times 60 \text{ meters} = 540 \text{ meters} $$
+
+**Answer: 540**","[""540""]",1304,False,0.9,16,4,0,magicpig_l8_k90,2127171,2285568,0,16,16,0,,,289.03214373090304,299.82728775404394,gsm8k/b16/sample003__magicpig_l8_k90/public_score.json
+gsm8k,16,topic_guarded_f050,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.0392156862745098,"James runs 3 sprints each time, and each sprint is 60 meters.  
+So, he runs $ 3 \times 60 = <<3*60=180>>180 $ meters per session.  
+He runs 3 times a week, so the total distance he runs in a week is $ 180 \times 3 = <<180*3=540>>540 $ meters.  
+#### 540","[""540""]",1304,False,0.9,16,4,0,topic_shared_guarded_mips_f050,1304094,1880064,0,16,16,7520256,64,64,124.48361905454658,133.6114483261481,gsm8k/b16/sample003__topic_guarded_f050/public_score.json
+gsm8k,2,magicpig_l8_k90,0,gsm8k:test:0,0,0.0,gsm8k_pass_at_1,0.0,"Janet sells 48 clips in April and half as many in May, which is 48/2 = 24 clips. So, the total number of clips she sold in April and May is 48 + 24 = 72 clips. 
+
+Since she sells each clip for $2, the total amount of money she makes is 72 * $2 = $144. 
+
+Therefore, Janet makes $144 every day at the farmers' market.","[""18""]",1333,False,0.9,2,4,0,magicpig_l8_k90,235733,237312,0,2,2,0,,,233.70862148771994,244.0929127279669,gsm8k/b2/sample000__magicpig_l8_k90/public_score.json
+gsm8k,2,topic_guarded_f050,0,gsm8k:test:0,0,1.0,gsm8k_pass_at_1,0.03773584905660378,"Janet’s ducks lay 16 eggs per day.  
+She eats 3 eggs for breakfast.  
+She uses 4 eggs for muffins.  
+So, the number of eggs she sells is:  
+16 - 3 - 4 = 9 eggs.  
+
+She sells each egg for $2.  
+So, her daily earnings at the farmers' market are:  
+9 × $2 = $18.  
+
+#### 18","[""18""]",1333,False,0.9,2,4,0,topic_shared_guarded_mips_f050,140471,214272,0,2,2,857088,8,8,107.53493964881636,116.01828558719717,gsm8k/b2/sample000__topic_guarded_f050/public_score.json
+gsm8k,2,magicpig_l8_k90,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.047619047619047616,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt of white fiber.  
+
+So, the total number of bolts is:  
+$ 2 + 1 = 3 $ bolts.  
+
+Answer: 3 bolts.","[""3""]",1295,False,0.9,2,4,0,magicpig_l8_k90,160164,161280,0,2,2,0,,,158.78985311370343,165.8127445729915,gsm8k/b2/sample001__magicpig_l8_k90/public_score.json
+gsm8k,2,topic_guarded_f050,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.05555555555555556,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt.  
+So, the total number of bolts is $ 2 + 1 = 3 $.  
+#### 3","[""3""]",1295,False,0.9,2,4,0,topic_shared_guarded_mips_f050,92760,138240,0,2,2,552960,8,8,65.9436381040141,71.38572262995876,gsm8k/b2/sample001__topic_guarded_f050/public_score.json
+gsm8k,2,magicpig_l8_k90,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh bought a house for $80,000 and spent $50,000 on repairs, so his total investment was:
+
+$$
+80,000 + 50,000 = 130,000
+$$
+
+The repairs increased the value of the house by 150%. To find the increase in value:
+
+$$
+150\% \text{ of } 80,000 = 1.5 \times 80,000 = 120,000
+$$
+
+So the new value of the house is:
+
+$$
+80,000 + 120,000 = 200,000
+$$
+
+Josh's profit is the difference between the selling price and his total investment:
+
+$$
+200,000 - 130,","[""70000""]",1326,False,0.9,2,4,0,magicpig_l8_k90,437077,440064,0,2,2,0,,,432.34370614169165,451.3959789031651,gsm8k/b2/sample002__magicpig_l8_k90/public_score.json
+gsm8k,2,topic_guarded_f050,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh bought the house for $80,000 and spent $50,000 on repairs, so his total investment was:
+
+$$
+80,000 + 50,000 = 130,000
+$$
+
+The value of the house increased by 150%, so the increase in value is:
+
+$$
+150\% \text{ of } 80,000 = \frac{150}{100} \times 80,000 = 1.5 \times 80,000 = 120,000
+$$
+
+So the new value of the house is:
+
+$$
+80,000 + 120,000 = 200,000
+$$
+
+Josh's profit is the new value of the house minus","[""70000""]",1326,False,0.9,2,4,0,topic_shared_guarded_mips_f050,292835,440064,0,2,2,1760256,8,8,220.89643480605446,238.32731726113707,gsm8k/b2/sample002__topic_guarded_f050/public_score.json
+gsm8k,2,magicpig_l8_k90,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.02985074626865672,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+$$ 3 \text{ sprints} \times 3 \text{ times a week} = 9 \text{ sprints} $$
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+$$ 9 \text{ sprints} \times 60 \text{ meters} = 540 \text{ meters} $$
+
+**Answer: 540 meters**","[""540""]",1304,False,0.9,2,4,0,magicpig_l8_k90,290572,292608,0,2,2,0,,,287.7898588106036,300.4841309769545,gsm8k/b2/sample003__magicpig_l8_k90/public_score.json
+gsm8k,2,topic_guarded_f050,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.03636363636363636,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+3 sprints × 3 times = 9 sprints  
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+9 sprints × 60 meters = 540 meters  
+
+#### 540","[""540""]",1304,False,0.9,2,4,0,topic_shared_guarded_mips_f050,138474,205056,0,2,2,820224,8,8,98.70946241100319,106.79723818600178,gsm8k/b2/sample003__topic_guarded_f050/public_score.json
+gsm8k,32,magicpig_l8_k90,0,gsm8k:test:0,0,0.0,gsm8k_pass_at_1,0.0,"Janet sells 48 clips in April and half as many in May, which is 48/2 = 24 clips. So, the total number of clips she sold in April and May is 48 + 24 = 72 clips.
+
+Janet earns $2 per clip, so her total earnings are 72 * 2 = $144.
+
+Answer: Janet makes $144 every day at the farmers' market.","[""18""]",1333,False,0.9,32,4,0,magicpig_l8_k90,3088789,3575808,0,32,32,0,,,230.32767170132138,238.82347054616548,gsm8k/b32/sample000__magicpig_l8_k90/public_score.json
+gsm8k,32,topic_guarded_f050,0,gsm8k:test:0,0,1.0,gsm8k_pass_at_1,0.037037037037037035,"Janet’s ducks lay 16 eggs per day.  
+She eats 3 eggs for breakfast.  
+She uses 4 eggs for muffins.  
+So, she uses a total of 3 + 4 = 7 eggs.  
+This leaves 16 - 7 = 9 eggs for sale.  
+She sells each egg for $2.  
+So, her daily earnings are 9 × 2 = $18.  
+#### 18","[""18""]",1333,False,0.9,32,4,0,topic_shared_guarded_mips_f050,2252508,3538944,0,32,32,14155776,128,128,134.73590536648408,143.17955444497056,gsm8k/b32/sample000__topic_guarded_f050/public_score.json
+gsm8k,32,magicpig_l8_k90,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.05,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt of white fiber.  
+
+So, the total number of bolts is:  
+$ 2 + 1 = 3 $ bolts.  
+
+#### 3","[""3""]",1295,False,0.9,32,4,0,magicpig_l8_k90,2123992,2469888,0,32,32,0,,,159.50246286089532,165.3287477409467,gsm8k/b32/sample001__magicpig_l8_k90/public_score.json
+gsm8k,32,topic_guarded_f050,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.05128205128205127,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt of white fiber.  
+So, the total number of bolts is $ 2 + 1 = 3 $.  
+#### 3","[""3""]",1295,False,0.9,32,4,0,topic_shared_guarded_mips_f050,1498531,2322432,0,32,32,9289728,128,128,83.55186454416253,89.10236563812941,gsm8k/b32/sample001__topic_guarded_f050/public_score.json
+gsm8k,32,magicpig_l8_k90,2,gsm8k:test:2,2,1.0,gsm8k_pass_at_1,0.02777777777777778,"Josh spent a total of $80,000 + $50,000 = $130,000 on the house and repairs.  
+The value of the house increased by 150%, so the increase in value is:  
+$80,000 × 150% = $120,000.  
+
+This means the new value of the house is:  
+$80,000 + $120,000 = $200,000.  
+
+Josh's profit is the new value of the house minus his total cost:  
+$200,000 - $130,000 = $70,000.  
+
+#### 70000","[""70000""]",1326,False,0.9,32,4,0,magicpig_l8_k90,5345873,6193152,0,32,32,0,,,397.29983140714467,411.8919596099295,gsm8k/b32/sample002__magicpig_l8_k90/public_score.json
+gsm8k,32,topic_guarded_f050,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh initially spent $80,000 to buy the house and then spent an additional $50,000 on repairs, for a total cost of:  
+$80,000 + $50,000 = $130,000.
+
+The value of the house increased by 150%, so the increase in value is:  
+150% of $80,000 = $1.5 \times 80,000 = $120,000.
+
+This means the new value of the house is:  
+$80,000 + $120,000 = $200,000.
+
+Josh's profit is the final value of the house minus his total cost:  
+$200,000 - $130,000 = $70,","[""70000""]",1326,False,0.9,32,4,0,topic_shared_guarded_mips_f050,4603696,7041024,0,32,32,28164096,128,128,268.5882190768607,285.3463887809776,gsm8k/b32/sample002__topic_guarded_f050/public_score.json
+gsm8k,32,magicpig_l8_k90,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.028169014084507043,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+$$ 3 \text{ sprints} \times 3 \text{ times} = 9 \text{ sprints} $$
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+$$ 9 \text{ sprints} \times 60 \text{ meters} = 540 \text{ meters} $$
+
+Answer: James runs **540 meters** a week.  
+$$
+\boxed{540}
+$$","[""540""]",1304,False,0.9,32,4,0,magicpig_l8_k90,4444598,5160960,0,32,32,0,,,331.5584951469209,343.74244113313034,gsm8k/b32/sample003__magicpig_l8_k90/public_score.json
+gsm8k,32,topic_guarded_f050,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.044444444444444446,"James runs 3 sprints each time, and each sprint is 60 meters.  
+So, he runs $ 3 \times 60 = 180 $ meters per session.  
+He runs 3 times a week, so the total distance he runs in a week is $ 180 \times 3 = 540 $ meters.  
+#### 540","[""540""]",1304,False,0.9,32,4,0,topic_shared_guarded_mips_f050,2000076,3059712,0,32,32,12238848,128,128,112.53948358166963,119.83802315895446,gsm8k/b32/sample003__topic_guarded_f050/public_score.json
+gsm8k,4,magicpig_l8_k90,0,gsm8k:test:0,0,0.0,gsm8k_pass_at_1,0.0,"Janet sells 48 clips in April and half as many in May, which is 48/2 = 24 clips. So, the total number of clips she sold in April and May is 48 + 24 = 72 clips. 
+
+Janet sells each clip for $2, so the total amount of money she makes is 72 * $2 = $144. 
+
+Therefore, Janet makes $144 every day at the farmers' market.","[""18""]",1333,False,0.9,4,4,0,magicpig_l8_k90,471988,479232,0,4,4,0,,,236.71317248931155,246.36526236706413,gsm8k/b4/sample000__magicpig_l8_k90/public_score.json
+gsm8k,4,topic_guarded_f050,0,gsm8k:test:0,0,1.0,gsm8k_pass_at_1,0.03225806451612903,"Janet’s ducks lay 16 eggs per day.  
+She eats 3 eggs for breakfast.  
+She uses 4 eggs for muffins.  
+So, the number of eggs she sells is:  
+16 - 3 - 4 = <<16-3-4=9>>9 eggs.  
+
+She sells the eggs at $2 per egg.  
+So, her daily earnings at the farmers' market are:  
+9 × $2 = $<<9*2=18>>18.  
+
+#### 18","[""18""]",1333,False,0.9,4,4,0,topic_shared_guarded_mips_f050,354104,516096,0,4,4,2064384,16,16,133.6251947779674,143.4507700430695,gsm8k/b4/sample000__topic_guarded_f050/public_score.json
+gsm8k,4,magicpig_l8_k90,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.052631578947368425,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt.  
+
+So, the total number of bolts is:  
+$ 2 + 1 = 3 $  
+
+Answer: 3 bolts.","[""3""]",1295,False,0.9,4,4,0,magicpig_l8_k90,294963,299520,0,4,4,0,,,148.4349901622627,154.40866266191006,gsm8k/b4/sample001__magicpig_l8_k90/public_score.json
+gsm8k,4,topic_guarded_f050,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.05555555555555556,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt.  
+So, the total number of bolts is $ 2 + 1 = 3 $.  
+#### 3","[""3""]",1295,False,0.9,4,4,0,topic_shared_guarded_mips_f050,197343,276480,0,4,4,1105920,16,16,65.6618808764033,70.92755993199535,gsm8k/b4/sample001__topic_guarded_f050/public_score.json
+gsm8k,4,magicpig_l8_k90,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh bought a house for $80,000 and spent $50,000 on repairs, so his total investment was:
+
+$$
+80,000 + 50,000 = 130,000
+$$
+
+The repairs increased the value of the house by 150%. To find the increase in value:
+
+$$
+150\% \text{ of } 80,000 = 1.5 \times 80,000 = 120,000
+$$
+
+So the new value of the house is:
+
+$$
+80,000 + 120,000 = 200,000
+$$
+
+Josh's profit is the difference between the selling price and his total investment:
+
+$$
+200,000 - 130,","[""70000""]",1326,False,0.9,4,4,0,magicpig_l8_k90,866732,880128,0,4,4,0,,,434.27289939601906,451.797699843999,gsm8k/b4/sample002__magicpig_l8_k90/public_score.json
+gsm8k,4,topic_guarded_f050,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh bought the house for $80,000 and spent $50,000 on repairs, so his total investment was:
+
+$$
+80,000 + 50,000 = 130,000
+$$
+
+The value of the house increased by 150%, so the increase in value is:
+
+$$
+150\% \text{ of } 80,000 = \frac{150}{100} \times 80,000 = 1.5 \times 80,000 = 120,000
+$$
+
+So the new value of the house is:
+
+$$
+80,000 + 120,000 = 200,000
+$$
+
+Josh's profit is the new value of the house minus","[""70000""]",1326,False,0.9,4,4,0,topic_shared_guarded_mips_f050,619037,880128,0,4,4,3520512,16,16,223.31763373711146,240.06910193199292,gsm8k/b4/sample002__topic_guarded_f050/public_score.json
+gsm8k,4,magicpig_l8_k90,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.03076923076923077,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+$$ 3 \text{ sprints} \times 3 \text{ times} = 9 \text{ sprints} $$
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+$$ 9 \text{ sprints} \times 60 \text{ meters} = 540 \text{ meters} $$
+
+**Answer: 540 meters**","[""540""]",1304,False,0.9,4,4,0,magicpig_l8_k90,566978,576000,0,4,4,0,,,284.20231516077183,295.73768233391456,gsm8k/b4/sample003__magicpig_l8_k90/public_score.json
+gsm8k,4,topic_guarded_f050,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.03636363636363636,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+3 sprints × 3 times = 9 sprints  
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+9 sprints × 60 meters = 540 meters  
+
+#### 540","[""540""]",1304,False,0.9,4,4,0,topic_shared_guarded_mips_f050,294276,410112,0,4,4,1640448,16,16,96.56851049349643,104.3457087748684,gsm8k/b4/sample003__topic_guarded_f050/public_score.json
+gsm8k,8,magicpig_l8_k90,0,gsm8k:test:0,0,0.0,gsm8k_pass_at_1,0.0,"Janet sells 48 clips in April and half as many in May, which is 48/2 = 24 clips. So, the total number of clips she sold in April and May is 48 + 24 = 72 clips. 
+
+Janet sells each clip for $2, so the total amount of money she makes is 72 * $2 = $144. 
+
+Therefore, Janet makes $144 every day at the farmers' market.","[""18""]",1333,False,0.9,8,4,0,magicpig_l8_k90,927313,958464,0,8,8,0,,,236.51269718096592,245.98221544991247,gsm8k/b8/sample000__magicpig_l8_k90/public_score.json
+gsm8k,8,topic_guarded_f050,0,gsm8k:test:0,0,1.0,gsm8k_pass_at_1,0.0392156862745098,"Janet’s ducks lay 16 eggs per day.  
+She eats 3 eggs for breakfast.  
+She uses 4 eggs for muffins.  
+So, the number of eggs she sells is $ 16 - 3 - 4 = 9 $ eggs.  
+She sells each egg for $2, so her daily earnings are $ 9 \times 2 = 18 $ dollars.  
+#### 18","[""18""]",1333,False,0.9,8,4,0,topic_shared_guarded_mips_f050,570571,829440,0,8,8,3317760,32,32,107.5694656863343,115.65057155303657,gsm8k/b8/sample000__topic_guarded_f050/public_score.json
+gsm8k,8,magicpig_l8_k90,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.044444444444444446,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 is $ \frac{2}{2} = 1 $.  
+So, the robe takes 2 bolts of blue fiber and 1 bolt of white fiber.  
+Total bolts = $ 2 + 1 = 3 $.  
+
+Answer: 3.","[""3""]",1295,False,0.9,8,4,0,magicpig_l8_k90,659103,681984,0,8,8,0,,,167.87971896748058,174.56842154590413,gsm8k/b8/sample001__magicpig_l8_k90/public_score.json
+gsm8k,8,topic_guarded_f050,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.05128205128205127,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt of white fiber.  
+So, the total number of bolts is $ 2 + 1 = 3 $.  
+#### 3","[""3""]",1295,False,0.9,8,4,0,topic_shared_guarded_mips_f050,414779,580608,0,8,8,2322432,32,32,72.3152701316867,77.96830661292188,gsm8k/b8/sample001__topic_guarded_f050/public_score.json
+gsm8k,8,magicpig_l8_k90,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh bought the house for $80,000 and spent $50,000 on repairs, so his total investment was:
+
+$$
+80,000 + 50,000 = 130,000
+$$
+
+The value of the house increased by 150%, so the increase in value is:
+
+$$
+150\% \text{ of } 80,000 = 1.5 \times 80,000 = 120,000
+$$
+
+The new value of the house is:
+
+$$
+80,000 + 120,000 = 200,000
+$$
+
+Josh's profit is the difference between the selling price and his total investment:
+
+$$
+200,000 - 130,000","[""70000""]",1326,False,0.9,8,4,0,magicpig_l8_k90,1702746,1760256,0,8,8,0,,,429.4490038929507,446.26935073174536,gsm8k/b8/sample002__magicpig_l8_k90/public_score.json
+gsm8k,8,topic_guarded_f050,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh bought the house for $80,000 and spent $50,000 on repairs, so his total investment was:
+
+$$
+80,000 + 50,000 = 130,000
+$$
+
+The value of the house increased by 150%, so the increase in value is:
+
+$$
+150\% \text{ of } 80,000 = \frac{150}{100} \times 80,000 = 1.5 \times 80,000 = 120,000
+$$
+
+So the new value of the house is:
+
+$$
+80,000 + 120,000 = 200,000
+$$
+
+Josh's profit is the new value of the house minus","[""70000""]",1326,False,0.9,8,4,0,topic_shared_guarded_mips_f050,1256217,1760256,0,8,8,7041024,32,32,197.7542038722895,214.88616097392514,gsm8k/b8/sample002__topic_guarded_f050/public_score.json
+gsm8k,8,magicpig_l8_k90,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.03076923076923077,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+$$ 3 \text{ sprints} \times 3 \text{ times} = 9 \text{ sprints} $$
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+$$ 9 \text{ sprints} \times 60 \text{ meters} = 540 \text{ meters} $$
+
+**Answer: 540 meters**","[""540""]",1304,False,0.9,8,4,0,magicpig_l8_k90,1113903,1152000,0,8,8,0,,,283.59229628625326,294.85784425307065,gsm8k/b8/sample003__magicpig_l8_k90/public_score.json
+gsm8k,8,topic_guarded_f050,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.0392156862745098,"James runs 3 sprints each time, and each sprint is 60 meters.  
+So, he runs $ 3 \times 60 = <<3*60=180>>180 $ meters per session.  
+He runs 3 times a week, so the total distance he runs in a week is $ 180 \times 3 = <<180*3=540>>540 $ meters.  
+#### 540","[""540""]",1304,False,0.9,8,4,0,topic_shared_guarded_mips_f050,675388,940032,0,8,8,3760128,32,32,119.96403164230287,129.0989834840875,gsm8k/b8/sample003__topic_guarded_f050/public_score.json
+gsm8k,anchor,full_attention,0,gsm8k:test:0,0,1.0,gsm8k_pass_at_1,0.037037037037037035,"Janet’s ducks lay 16 eggs per day.  
+She eats 3 eggs for breakfast.  
+She uses 4 eggs for muffins.  
+So, she uses a total of 3 + 4 = 7 eggs.  
+This leaves 16 - 7 = 9 eggs for sale.  
+She sells each egg for $2.  
+So, her daily earnings are 9 × 2 = $18.  
+#### 18","[""18""]",1333,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,5.158485010033473,gsm8k/full_attention/sample000__full_attention/public_score.json
+gsm8k,anchor,full_attention,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.05128205128205127,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt of white fiber.  
+So, the total number of bolts is $ 2 + 1 = 3 $.  
+#### 3","[""3""]",1295,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,3.3768304910045117,gsm8k/full_attention/sample001__full_attention/public_score.json
+gsm8k,anchor,full_attention,2,gsm8k:test:2,2,0.0,gsm8k_pass_at_1,0.0,"Josh initially spent $80,000 to buy the house and then spent an additional $50,000 on repairs, so his total investment was:
+
+$$
+80,000 + 50,000 = 130,000
+$$
+
+The value of the house increased by 150%, so the increase in value is:
+
+$$
+150\% \text{ of } 80,000 = \frac{150}{100} \times 80,000 = 1.5 \times 80,000 = 120,000
+$$
+
+So the new value of the house is:
+
+$$
+80,000 + 120,000 = 200,000
+$$
+
+Josh's profit is the final","[""70000""]",1326,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,10.139366897987202,gsm8k/full_attention/sample002__full_attention/public_score.json
+gsm8k,anchor,full_attention,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.03636363636363636,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+3 sprints × 3 times = 9 sprints  
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+9 sprints × 60 meters = 540 meters  
+
+#### 540","[""540""]",1304,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,4.7267194429878145,gsm8k/full_attention/sample003__full_attention/public_score.json
+gsm8k,anchor,naive_offload,0,gsm8k:test:0,0,1.0,gsm8k_pass_at_1,0.03508771929824561,"Janet’s ducks lay 16 eggs per day.  
+She eats 3 eggs for breakfast.  
+She uses 4 eggs for muffins.  
+So, the number of eggs she sells is:  
+16 - 3 - 4 = <<16-3-4=9>>9 eggs.  
+
+She sells each egg for $2, so her daily earnings are:  
+9 × 2 = <<9*2=18>>18 dollars.  
+
+#### 18","[""18""]",1333,False,0.9,4,1,0,naive_offload,35893440,143573760,0,1210,1210,0,,,53.895265019498765,68.59879894112237,gsm8k/naive_offload/sample000__naive_offload/public_score.json
+gsm8k,anchor,naive_offload,1,gsm8k:test:1,1,1.0,gsm8k_pass_at_1,0.05128205128205127,"A robe takes 2 bolts of blue fiber and half that much white fiber.  
+Half of 2 bolts is $ \frac{2}{2} = 1 $ bolt of white fiber.  
+So, the total number of bolts is $ 2 + 1 = 3 $.  
+#### 3","[""3""]",1295,False,0.9,4,1,0,naive_offload,21337344,85349376,0,1176,1176,0,,,31.977565973764285,40.804400064982474,gsm8k/naive_offload/sample001__naive_offload/public_score.json
+gsm8k,anchor,naive_offload,2,gsm8k:test:2,2,1.0,gsm8k_pass_at_1,0.0,"Josh bought the house for $80,000 and spent $50,000 on repairs, so his total investment was:  
+$80,000 + $50,000 = $130,000.  
+
+The value of the house increased by 150%, so the increase in value is:  
+150% of $80,000 = $1.50 × $80,000 = $120,000.  
+
+The new value of the house is:  
+$80,000 + $120,000 = $200,000.  
+
+Josh's profit is the new value of the house minus his total investment:  
+$200,000 - $130,000 = $70,000.","[""70000""]",1326,False,0.9,4,1,0,naive_offload,66229632,264918528,0,1204,1204,0,,,99.65352291963063,126.72277201805264,gsm8k/naive_offload/sample002__naive_offload/public_score.json
+gsm8k,anchor,naive_offload,3,gsm8k:test:3,3,1.0,gsm8k_pass_at_1,0.03636363636363636,"James runs 3 sprints each time, and he does this 3 times a week.  
+So, the total number of sprints he runs in a week is:  
+3 sprints × 3 times = 9 sprints  
+
+Each sprint is 60 meters, so the total distance he runs in a week is:  
+9 sprints × 60 meters = 540 meters  
+
+#### 540","[""540""]",1304,False,0.9,4,1,0,naive_offload,30348288,121393152,0,1184,1184,0,,,45.841478291898966,58.23665524600074,gsm8k/naive_offload/sample003__naive_offload/public_score.json
+mmlu,1,magicpig_l8_k90,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.9,1,4,0,magicpig_l8_k90,1141,1152,0,1,1,0,,,2.822173041757196,2.9544972330331802,mmlu/b1/sample000__magicpig_l8_k90/public_score.json
+mmlu,1,topic_guarded_f050,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.9,1,4,0,topic_shared_guarded_mips_f050,712,1152,0,1,1,4608,4,4,0.8060089694336057,0.9065324978437275,mmlu/b1/sample000__topic_guarded_f050/public_score.json
+mmlu,1,magicpig_l8_k90,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,1,4,0,magicpig_l8_k90,1140,1152,0,1,1,0,,,2.810761865694076,2.9126089632045478,mmlu/b1/sample001__magicpig_l8_k90/public_score.json
+mmlu,1,topic_guarded_f050,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,1,4,0,topic_shared_guarded_mips_f050,885,1152,0,1,1,4608,4,4,0.7558755613863468,0.8556562969461083,mmlu/b1/sample001__topic_guarded_f050/public_score.json
+mmlu,1,magicpig_l8_k90,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.0,D,"[""C""]",597,False,0.9,1,4,0,magicpig_l8_k90,1146,1152,0,1,1,0,,,2.9956407404970378,3.104041871847585,mmlu/b1/sample002__magicpig_l8_k90/public_score.json
+mmlu,1,topic_guarded_f050,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.0,D,"[""C""]",597,False,0.9,1,4,0,topic_shared_guarded_mips_f050,881,1152,0,1,1,4608,4,4,0.8806748171336949,0.9803892779164016,mmlu/b1/sample002__topic_guarded_f050/public_score.json
+mmlu,1,magicpig_l8_k90,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,1,4,0,magicpig_l8_k90,1139,1152,0,1,1,0,,,2.807176388800144,2.9103014399297535,mmlu/b1/sample003__magicpig_l8_k90/public_score.json
+mmlu,1,topic_guarded_f050,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,1,4,0,topic_shared_guarded_mips_f050,919,1152,0,1,1,4608,4,4,0.8154160885605961,0.9136936580762267,mmlu/b1/sample003__topic_guarded_f050/public_score.json
+mmlu,1,magicpig_l8_k90,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,1,4,0,magicpig_l8_k90,1147,1152,0,1,1,0,,,3.2846800356637686,3.3939851119648665,mmlu/b1/sample004__magicpig_l8_k90/public_score.json
+mmlu,1,topic_guarded_f050,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,1,4,0,topic_shared_guarded_mips_f050,678,1152,0,1,1,4608,4,4,1.0446638928260654,1.135260673938319,mmlu/b1/sample004__topic_guarded_f050/public_score.json
+mmlu,1,magicpig_l8_k90,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,1,4,0,magicpig_l8_k90,1145,1152,0,1,1,0,,,3.0010949433781207,3.1106957299634814,mmlu/b1/sample005__magicpig_l8_k90/public_score.json
+mmlu,1,topic_guarded_f050,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,1,4,0,topic_shared_guarded_mips_f050,718,1152,0,1,1,4608,4,4,0.8929275590926409,0.9874423621222377,mmlu/b1/sample005__topic_guarded_f050/public_score.json
+mmlu,1,magicpig_l8_k90,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,1,4,0,magicpig_l8_k90,1148,1152,0,1,1,0,,,3.3812272518407553,3.4969044290483,mmlu/b1/sample006__magicpig_l8_k90/public_score.json
+mmlu,1,topic_guarded_f050,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,1,4,0,topic_shared_guarded_mips_f050,680,1152,0,1,1,4608,4,4,1.1266151308082044,1.2151292378548533,mmlu/b1/sample006__topic_guarded_f050/public_score.json
+mmlu,1,magicpig_l8_k90,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,1,4,0,magicpig_l8_k90,1144,1152,0,1,1,0,,,2.8573636489454657,2.958761175861582,mmlu/b1/sample007__magicpig_l8_k90/public_score.json
+mmlu,1,topic_guarded_f050,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,1,4,0,topic_shared_guarded_mips_f050,915,1152,0,1,1,4608,4,4,0.8368912425357848,0.9396498310379684,mmlu/b1/sample007__topic_guarded_f050/public_score.json
+mmlu,16,magicpig_l8_k90,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,0.5,"B  
+C  
+D","[""B""]",360,False,0.9,16,4,0,magicpig_l8_k90,71385,92160,0,16,16,0,,,12.151156819192693,12.622249756008387,mmlu/b16/sample000__magicpig_l8_k90/public_score.json
+mmlu,16,topic_guarded_f050,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.9,16,4,0,topic_shared_guarded_mips_f050,10591,18432,0,16,16,73728,64,64,0.9333589598536491,1.0234524528495967,mmlu/b16/sample000__topic_guarded_f050/public_score.json
+mmlu,16,magicpig_l8_k90,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,0.33333333333333337,"A  
+B  
+C  
+D  
+C","[""A""]",371,False,0.9,16,4,0,magicpig_l8_k90,129341,165888,0,16,16,0,,,21.393222411861643,22.169503052020445,mmlu/b16/sample001__magicpig_l8_k90/public_score.json
+mmlu,16,topic_guarded_f050,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,16,4,0,topic_shared_guarded_mips_f050,10204,18432,0,16,16,73728,64,64,0.8754143272526562,0.9642011569812894,mmlu/b16/sample001__topic_guarded_f050/public_score.json
+mmlu,16,magicpig_l8_k90,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.33333333333333337,"D  
+C  
+D  
+D  
+A","[""C""]",597,False,0.9,16,4,0,magicpig_l8_k90,141908,165888,0,16,16,0,,,21.640092908171937,22.41913499101065,mmlu/b16/sample002__magicpig_l8_k90/public_score.json
+mmlu,16,topic_guarded_f050,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.33333333333333337,"D  
+D  
+A  
+C  
+D","[""C""]",597,False,0.9,16,4,0,topic_shared_guarded_mips_f050,99893,165888,0,16,16,663552,64,64,9.07342448993586,9.89361148700118,mmlu/b16/sample002__topic_guarded_f050/public_score.json
+mmlu,16,magicpig_l8_k90,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,16,4,0,magicpig_l8_k90,14399,18432,0,16,16,0,,,2.8951162637677044,2.9864115540403873,mmlu/b16/sample003__magicpig_l8_k90/public_score.json
+mmlu,16,topic_guarded_f050,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,16,4,0,topic_shared_guarded_mips_f050,10525,18432,0,16,16,73728,64,64,0.9362101033329964,1.0260145119391382,mmlu/b16/sample003__topic_guarded_f050/public_score.json
+mmlu,16,magicpig_l8_k90,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,16,4,0,magicpig_l8_k90,17116,18432,0,16,16,0,,,3.3839598840568215,3.483566713053733,mmlu/b16/sample004__magicpig_l8_k90/public_score.json
+mmlu,16,topic_guarded_f050,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,16,4,0,topic_shared_guarded_mips_f050,11397,18432,0,16,16,73728,64,64,1.187285360880196,1.2794996311422437,mmlu/b16/sample004__topic_guarded_f050/public_score.json
+mmlu,16,magicpig_l8_k90,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,16,4,0,magicpig_l8_k90,16009,18432,0,16,16,0,,,3.1106401598080993,3.2048782829660922,mmlu/b16/sample005__magicpig_l8_k90/public_score.json
+mmlu,16,topic_guarded_f050,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,16,4,0,topic_shared_guarded_mips_f050,10797,18432,0,16,16,73728,64,64,1.0093437996692955,1.1014709540177137,mmlu/b16/sample005__topic_guarded_f050/public_score.json
+mmlu,16,magicpig_l8_k90,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,16,4,0,magicpig_l8_k90,17406,18432,0,16,16,0,,,3.486040338873863,3.5860512831714004,mmlu/b16/sample006__magicpig_l8_k90/public_score.json
+mmlu,16,topic_guarded_f050,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,16,4,0,topic_shared_guarded_mips_f050,11393,18432,0,16,16,73728,64,64,1.2292331457138062,1.3188422759994864,mmlu/b16/sample006__topic_guarded_f050/public_score.json
+mmlu,16,magicpig_l8_k90,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,16,4,0,magicpig_l8_k90,14920,18432,0,16,16,0,,,2.9503225146327168,3.041330973850563,mmlu/b16/sample007__magicpig_l8_k90/public_score.json
+mmlu,16,topic_guarded_f050,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,16,4,0,topic_shared_guarded_mips_f050,10271,18432,0,16,16,73728,64,64,0.9431936901528388,1.0337448788341135,mmlu/b16/sample007__topic_guarded_f050/public_score.json
+mmlu,2,magicpig_l8_k90,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.9,2,4,0,magicpig_l8_k90,2254,2304,0,2,2,0,,,2.8409885552246124,2.9749356261454523,mmlu/b2/sample000__magicpig_l8_k90/public_score.json
+mmlu,2,topic_guarded_f050,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.9,2,4,0,topic_shared_guarded_mips_f050,1518,2304,0,2,2,9216,8,8,0.8159507259260863,0.9140596459619701,mmlu/b2/sample000__topic_guarded_f050/public_score.json
+mmlu,2,magicpig_l8_k90,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,2,4,0,magicpig_l8_k90,2253,2304,0,2,2,0,,,2.8272563910577446,2.9276615530252457,mmlu/b2/sample001__magicpig_l8_k90/public_score.json
+mmlu,2,topic_guarded_f050,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,2,4,0,topic_shared_guarded_mips_f050,1665,2304,0,2,2,9216,8,8,0.7629793894011527,0.8609401569701731,mmlu/b2/sample001__topic_guarded_f050/public_score.json
+mmlu,2,magicpig_l8_k90,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.0,D,"[""C""]",597,False,0.9,2,4,0,magicpig_l8_k90,2269,2304,0,2,2,0,,,3.0128339829389006,3.1173022820148617,mmlu/b2/sample002__magicpig_l8_k90/public_score.json
+mmlu,2,topic_guarded_f050,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.33333333333333337,"D  
+C  
+A  
+C  
+D","[""C""]",597,False,0.9,2,4,0,topic_shared_guarded_mips_f050,15265,20736,0,2,2,82944,8,8,7.933865267783403,8.80253942986019,mmlu/b2/sample002__topic_guarded_f050/public_score.json
+mmlu,2,magicpig_l8_k90,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,2,4,0,magicpig_l8_k90,2257,2304,0,2,2,0,,,2.8345486079342663,2.933105526957661,mmlu/b2/sample003__magicpig_l8_k90/public_score.json
+mmlu,2,topic_guarded_f050,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,2,4,0,topic_shared_guarded_mips_f050,1721,2304,0,2,2,9216,8,8,0.8169038787018508,0.9145476499106735,mmlu/b2/sample003__topic_guarded_f050/public_score.json
+mmlu,2,magicpig_l8_k90,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,2,4,0,magicpig_l8_k90,2292,2304,0,2,2,0,,,3.30420320504345,3.420225536916405,mmlu/b2/sample004__magicpig_l8_k90/public_score.json
+mmlu,2,topic_guarded_f050,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,2,4,0,topic_shared_guarded_mips_f050,1523,2304,0,2,2,9216,8,8,1.0364132665563375,1.130298457108438,mmlu/b2/sample004__topic_guarded_f050/public_score.json
+mmlu,2,magicpig_l8_k90,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,2,4,0,magicpig_l8_k90,2272,2304,0,2,2,0,,,3.0303117830771953,3.1328840299975127,mmlu/b2/sample005__magicpig_l8_k90/public_score.json
+mmlu,2,topic_guarded_f050,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,2,4,0,topic_shared_guarded_mips_f050,1565,2304,0,2,2,9216,8,8,0.8866593539714813,0.9817550799343735,mmlu/b2/sample005__topic_guarded_f050/public_score.json
+mmlu,2,magicpig_l8_k90,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,2,4,0,magicpig_l8_k90,2293,2304,0,2,2,0,,,3.3870074111036956,3.502914329059422,mmlu/b2/sample006__magicpig_l8_k90/public_score.json
+mmlu,2,topic_guarded_f050,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,2,4,0,topic_shared_guarded_mips_f050,1501,2304,0,2,2,9216,8,8,1.154905180213973,1.2459780480712652,mmlu/b2/sample006__topic_guarded_f050/public_score.json
+mmlu,2,magicpig_l8_k90,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,2,4,0,magicpig_l8_k90,2259,2304,0,2,2,0,,,2.870661336928606,2.9766022011172026,mmlu/b2/sample007__magicpig_l8_k90/public_score.json
+mmlu,2,topic_guarded_f050,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,2,4,0,topic_shared_guarded_mips_f050,1712,2304,0,2,2,9216,8,8,0.8341569534968585,0.9343447859864682,mmlu/b2/sample007__topic_guarded_f050/public_score.json
+mmlu,32,magicpig_l8_k90,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,0.5,"B  
+C  
+B","[""B""]",360,False,0.9,32,4,0,magicpig_l8_k90,107668,184320,0,32,32,0,,,12.16319851577282,12.628620642004535,mmlu/b32/sample000__magicpig_l8_k90/public_score.json
+mmlu,32,topic_guarded_f050,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.9,32,4,0,topic_shared_guarded_mips_f050,19090,36864,0,32,32,138336,92,128,1.0277937105856836,1.1199662641156465,mmlu/b32/sample000__topic_guarded_f050/public_score.json
+mmlu,32,magicpig_l8_k90,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,0.33333333333333337,"A  
+D  
+B  
+D  
+C","[""A""]",371,False,0.9,32,4,0,magicpig_l8_k90,196849,331776,0,32,32,0,,,21.429188208887354,22.20902306586504,mmlu/b32/sample001__magicpig_l8_k90/public_score.json
+mmlu,32,topic_guarded_f050,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,32,4,0,topic_shared_guarded_mips_f050,18554,36864,0,32,32,140888,92,128,0.9807198122143745,1.074030167190358,mmlu/b32/sample001__topic_guarded_f050/public_score.json
+mmlu,32,magicpig_l8_k90,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.0,"D  
+D  
+B  
+D  
+D","[""C""]",597,False,0.9,32,4,0,magicpig_l8_k90,239081,331776,0,32,32,0,,,21.780968150589615,22.57357063004747,mmlu/b32/sample002__magicpig_l8_k90/public_score.json
+mmlu,32,topic_guarded_f050,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.33333333333333337,"D  
+D  
+A  
+C  
+D","[""C""]",597,False,0.9,32,4,0,topic_shared_guarded_mips_f050,181493,331776,0,32,32,1327104,128,128,10.074095386080444,10.875012378906831,mmlu/b32/sample002__topic_guarded_f050/public_score.json
+mmlu,32,magicpig_l8_k90,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,32,4,0,magicpig_l8_k90,21764,36864,0,32,32,0,,,2.8928006384521723,2.9839714660774916,mmlu/b32/sample003__magicpig_l8_k90/public_score.json
+mmlu,32,topic_guarded_f050,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,32,4,0,topic_shared_guarded_mips_f050,18726,36864,0,32,32,134688,93,128,1.0263904021121562,1.1150761239696294,mmlu/b32/sample003__topic_guarded_f050/public_score.json
+mmlu,32,magicpig_l8_k90,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,32,4,0,magicpig_l8_k90,31607,36864,0,32,32,0,,,3.432560063432902,3.534829653799534,mmlu/b32/sample004__magicpig_l8_k90/public_score.json
+mmlu,32,topic_guarded_f050,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,32,4,0,topic_shared_guarded_mips_f050,21004,36864,0,32,32,147456,128,128,1.2872673626989126,1.3811520610470325,mmlu/b32/sample004__topic_guarded_f050/public_score.json
+mmlu,32,magicpig_l8_k90,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,32,4,0,magicpig_l8_k90,27574,36864,0,32,32,0,,,3.1248588806483895,3.222273316932842,mmlu/b32/sample005__magicpig_l8_k90/public_score.json
+mmlu,32,topic_guarded_f050,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,32,4,0,topic_shared_guarded_mips_f050,19581,36864,0,32,32,147456,128,128,1.1388801313005388,1.2296482159290463,mmlu/b32/sample005__topic_guarded_f050/public_score.json
+mmlu,32,magicpig_l8_k90,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,32,4,0,magicpig_l8_k90,32804,36864,0,32,32,0,,,3.5237923448439687,3.6281163939274848,mmlu/b32/sample006__magicpig_l8_k90/public_score.json
+mmlu,32,topic_guarded_f050,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,32,4,0,topic_shared_guarded_mips_f050,21272,36864,0,32,32,147456,128,128,1.386304510757327,1.478217117022723,mmlu/b32/sample006__topic_guarded_f050/public_score.json
+mmlu,32,magicpig_l8_k90,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,32,4,0,magicpig_l8_k90,23782,36864,0,32,32,0,,,2.9588963196147233,3.05006613698788,mmlu/b32/sample007__magicpig_l8_k90/public_score.json
+mmlu,32,topic_guarded_f050,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,32,4,0,topic_shared_guarded_mips_f050,18523,36864,0,32,32,146974,108,128,1.0452416869811714,1.135236764093861,mmlu/b32/sample007__topic_guarded_f050/public_score.json
+mmlu,4,magicpig_l8_k90,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,0.6666666666666666,"B  
+D","[""B""]",360,False,0.9,4,4,0,magicpig_l8_k90,13108,13824,0,4,4,0,,,7.321499782847241,7.633558952016756,mmlu/b4/sample000__magicpig_l8_k90/public_score.json
+mmlu,4,topic_guarded_f050,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.9,4,4,0,topic_shared_guarded_mips_f050,3010,4608,0,4,4,18432,16,16,0.8330399114638567,0.9233394239563495,mmlu/b4/sample000__topic_guarded_f050/public_score.json
+mmlu,4,magicpig_l8_k90,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,0.33333333333333337,"A  
+B  
+C  
+D  
+A","[""A""]",371,False,0.9,4,4,0,magicpig_l8_k90,39368,41472,0,4,4,0,,,20.77665767353028,21.61619695601985,mmlu/b4/sample001__magicpig_l8_k90/public_score.json
+mmlu,4,topic_guarded_f050,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,4,4,0,topic_shared_guarded_mips_f050,3098,4608,0,4,4,18432,16,16,0.7749413922429085,0.8629841289948672,mmlu/b4/sample001__topic_guarded_f050/public_score.json
+mmlu,4,magicpig_l8_k90,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.0,D,"[""C""]",597,False,0.9,4,4,0,magicpig_l8_k90,4443,4608,0,4,4,0,,,3.0170234944671392,3.1168525859247893,mmlu/b4/sample002__magicpig_l8_k90/public_score.json
+mmlu,4,topic_guarded_f050,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.33333333333333337,"D  
+D  
+A  
+C  
+D","[""C""]",597,False,0.9,4,4,0,topic_shared_guarded_mips_f050,28974,41472,0,4,4,165888,16,16,8.045383610296994,8.857768748188391,mmlu/b4/sample002__topic_guarded_f050/public_score.json
+mmlu,4,magicpig_l8_k90,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,4,4,0,magicpig_l8_k90,4366,4608,0,4,4,0,,,2.8284640121273696,2.9234052000101656,mmlu/b4/sample003__magicpig_l8_k90/public_score.json
+mmlu,4,topic_guarded_f050,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,4,4,0,topic_shared_guarded_mips_f050,3158,4608,0,4,4,18432,16,16,0.8351402108091861,0.9245232120156288,mmlu/b4/sample003__topic_guarded_f050/public_score.json
+mmlu,4,magicpig_l8_k90,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,4,4,0,magicpig_l8_k90,4537,4608,0,4,4,0,,,3.305529377190396,3.4101356440223753,mmlu/b4/sample004__magicpig_l8_k90/public_score.json
+mmlu,4,topic_guarded_f050,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,4,4,0,topic_shared_guarded_mips_f050,3075,4608,0,4,4,18432,16,16,1.0564651377499104,1.1464269310235977,mmlu/b4/sample004__topic_guarded_f050/public_score.json
+mmlu,4,magicpig_l8_k90,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,4,4,0,magicpig_l8_k90,4476,4608,0,4,4,0,,,3.039115633117035,3.138646091101691,mmlu/b4/sample005__magicpig_l8_k90/public_score.json
+mmlu,4,topic_guarded_f050,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,4,4,0,topic_shared_guarded_mips_f050,3106,4608,0,4,4,18432,16,16,0.9071618423331529,0.993982793064788,mmlu/b4/sample005__topic_guarded_f050/public_score.json
+mmlu,4,magicpig_l8_k90,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,4,4,0,magicpig_l8_k90,4552,4608,0,4,4,0,,,3.3875033657532185,3.4904348999261856,mmlu/b4/sample006__magicpig_l8_k90/public_score.json
+mmlu,4,topic_guarded_f050,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,4,4,0,topic_shared_guarded_mips_f050,3011,4608,0,4,4,18432,16,16,1.1623003906570375,1.2508419370278716,mmlu/b4/sample006__topic_guarded_f050/public_score.json
+mmlu,4,magicpig_l8_k90,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,4,4,0,magicpig_l8_k90,4424,4608,0,4,4,0,,,2.876828322885558,2.9706586999818683,mmlu/b4/sample007__magicpig_l8_k90/public_score.json
+mmlu,4,topic_guarded_f050,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,4,4,0,topic_shared_guarded_mips_f050,3142,4608,0,4,4,18432,16,16,0.8403691959101707,0.9348426240030676,mmlu/b4/sample007__topic_guarded_f050/public_score.json
+mmlu,8,magicpig_l8_k90,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,0.5,"B  
+D  
+D","[""B""]",360,False,0.9,8,4,0,magicpig_l8_k90,40931,46080,0,8,8,0,,,12.000285035697743,12.467612868873402,mmlu/b8/sample000__magicpig_l8_k90/public_score.json
+mmlu,8,topic_guarded_f050,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.9,8,4,0,topic_shared_guarded_mips_f050,5675,9216,0,8,8,36864,32,32,0.8728260560892522,0.9595523171592504,mmlu/b8/sample000__topic_guarded_f050/public_score.json
+mmlu,8,magicpig_l8_k90,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,8,4,0,magicpig_l8_k90,8216,9216,0,8,8,0,,,2.8724646063055843,2.963080551009625,mmlu/b8/sample001__magicpig_l8_k90/public_score.json
+mmlu,8,topic_guarded_f050,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,8,4,0,topic_shared_guarded_mips_f050,5604,9216,0,8,8,36864,32,32,0.8143658719491214,0.9086912500206381,mmlu/b8/sample001__topic_guarded_f050/public_score.json
+mmlu,8,magicpig_l8_k90,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.0,D,"[""C""]",597,False,0.9,8,4,0,magicpig_l8_k90,8558,9216,0,8,8,0,,,3.07271397463046,3.16507476195693,mmlu/b8/sample002__magicpig_l8_k90/public_score.json
+mmlu,8,topic_guarded_f050,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.2857142857142857,"D  
+D  
+A  
+C  
+D  
+A","[""C""]",597,False,0.9,8,4,0,topic_shared_guarded_mips_f050,66567,101376,0,8,8,405504,32,32,10.437362548429519,11.419406461063772,mmlu/b8/sample002__topic_guarded_f050/public_score.json
+mmlu,8,magicpig_l8_k90,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,8,4,0,magicpig_l8_k90,8151,9216,0,8,8,0,,,2.8705220916308463,2.961971027078107,mmlu/b8/sample003__magicpig_l8_k90/public_score.json
+mmlu,8,topic_guarded_f050,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,8,4,0,topic_shared_guarded_mips_f050,5728,9216,0,8,8,36864,32,32,0.8748759482987225,0.9638122590258718,mmlu/b8/sample003__topic_guarded_f050/public_score.json
+mmlu,8,magicpig_l8_k90,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,8,4,0,magicpig_l8_k90,8912,9216,0,8,8,0,,,3.363745773443952,3.4636358998250216,mmlu/b8/sample004__magicpig_l8_k90/public_score.json
+mmlu,8,topic_guarded_f050,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,8,4,0,topic_shared_guarded_mips_f050,6014,9216,0,8,8,36864,32,32,1.1183685357682407,1.2133094021119177,mmlu/b8/sample004__topic_guarded_f050/public_score.json
+mmlu,8,magicpig_l8_k90,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,8,4,0,magicpig_l8_k90,8683,9216,0,8,8,0,,,3.083580305799842,3.177536633098498,mmlu/b8/sample005__magicpig_l8_k90/public_score.json
+mmlu,8,topic_guarded_f050,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,8,4,0,topic_shared_guarded_mips_f050,5849,9216,0,8,8,36864,32,32,0.9512703262735158,1.038624320179224,mmlu/b8/sample005__topic_guarded_f050/public_score.json
+mmlu,8,magicpig_l8_k90,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,8,4,0,magicpig_l8_k90,8983,9216,0,8,8,0,,,3.4442659090273082,3.5445542179513723,mmlu/b8/sample006__magicpig_l8_k90/public_score.json
+mmlu,8,topic_guarded_f050,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,8,4,0,topic_shared_guarded_mips_f050,5926,9216,0,8,8,36864,32,32,1.1798839312978089,1.2661100369878113,mmlu/b8/sample006__topic_guarded_f050/public_score.json
+mmlu,8,magicpig_l8_k90,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,8,4,0,magicpig_l8_k90,8328,9216,0,8,8,0,,,2.9230103348381817,3.0166335909161717,mmlu/b8/sample007__magicpig_l8_k90/public_score.json
+mmlu,8,topic_guarded_f050,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,8,4,0,topic_shared_guarded_mips_f050,5738,9216,0,8,8,36864,32,32,0.8861192932818085,0.9806710309349,mmlu/b8/sample007__topic_guarded_f050/public_score.json
+mmlu,anchor,full_attention,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,0.0826404809486121,mmlu/full_attention/sample000__full_attention/public_score.json
+mmlu,anchor,full_attention,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,0.05470357486046851,mmlu/full_attention/sample001__full_attention/public_score.json
+mmlu,anchor,full_attention,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.33333333333333337,"D  
+D  
+A  
+C  
+D","[""C""]",597,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,0.48547432804480195,mmlu/full_attention/sample002__full_attention/public_score.json
+mmlu,anchor,full_attention,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,0.05474544293247163,mmlu/full_attention/sample003__full_attention/public_score.json
+mmlu,anchor,full_attention,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,0.05390044208616018,mmlu/full_attention/sample004__full_attention/public_score.json
+mmlu,anchor,full_attention,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,0.053991095861420035,mmlu/full_attention/sample005__full_attention/public_score.json
+mmlu,anchor,full_attention,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,0.053408112144097686,mmlu/full_attention/sample006__full_attention/public_score.json
+mmlu,anchor,full_attention,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,0.05455505405552685,mmlu/full_attention/sample007__full_attention/public_score.json
+mmlu,anchor,naive_offload,0,mmlu:abstract_algebra:0,0,1.0,mmlu_accuracy,1.0,B,"[""B""]",360,False,0.9,4,1,0,naive_offload,96192,384768,0,334,334,0,,,0.20633117319084704,0.32450732099823654,mmlu/naive_offload/sample000__naive_offload/public_score.json
+mmlu,anchor,naive_offload,1,mmlu:anatomy:0,1,1.0,mmlu_accuracy,1.0,A,"[""A""]",371,False,0.9,4,1,0,naive_offload,99072,396288,0,344,344,0,,,0.21496576350182295,0.3078008040320128,mmlu/naive_offload/sample001__naive_offload/public_score.json
+mmlu,anchor,naive_offload,2,mmlu:business_ethics:0,2,0.0,mmlu_accuracy,0.33333333333333337,"D  
+D  
+A  
+C  
+D","[""C""]",597,False,0.9,4,1,0,naive_offload,1420416,5681664,0,548,548,0,,,2.65064801950939,3.5854751891456544,mmlu/naive_offload/sample002__naive_offload/public_score.json
+mmlu,anchor,naive_offload,3,mmlu:computer_security:0,3,1.0,mmlu_accuracy,1.0,C,"[""C""]",367,False,0.9,4,1,0,naive_offload,98208,392832,0,341,341,0,,,0.20807596063241363,0.29938975092954934,mmlu/naive_offload/sample003__naive_offload/public_score.json
+mmlu,anchor,naive_offload,4,mmlu:high_school_world_history:0,4,1.0,mmlu_accuracy,1.0,A,"[""A""]",1297,False,0.9,4,1,0,naive_offload,339264,1357056,0,1178,1178,0,,,0.519804477924481,0.6601405760738999,mmlu/naive_offload/sample004__naive_offload/public_score.json
+mmlu,anchor,naive_offload,5,mmlu:machine_learning:0,5,0.0,mmlu_accuracy,0.0,C,"[""D""]",667,False,0.9,4,1,0,naive_offload,175968,703872,0,611,611,0,,,0.3228686663787812,0.4298831559717655,mmlu/naive_offload/sample005__naive_offload/public_score.json
+mmlu,anchor,naive_offload,6,mmlu:professional_law:0,6,1.0,mmlu_accuracy,1.0,C,"[""C""]",1689,False,0.9,4,1,0,naive_offload,440640,1762560,0,1530,1530,0,,,0.6681477895472199,0.827697133878246,mmlu/naive_offload/sample006__naive_offload/public_score.json
+mmlu,anchor,naive_offload,7,mmlu:sociology:0,7,1.0,mmlu_accuracy,1.0,C,"[""C""]",443,False,0.9,4,1,0,naive_offload,117792,471168,0,409,409,0,,,0.23559094383381307,0.33136413991451263,mmlu/naive_offload/sample007__naive_offload/public_score.json
+qasper,1,magicpig_l8_k90,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4,longbench_qa_f1_score,0.4166666666666667,The ground truth for fake news is established by manually verifying the content of the tweets.,"[""Ground truth is not established in the paper""]",3935,False,0.9,1,4,0,magicpig_l8_k90,19565,19584,0,1,1,0,,,40.58791780495085,42.41854184214026,qasper/b1/sample000__magicpig_l8_k90/public_score.json
+qasper,1,topic_guarded_f050,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.38095238095238093,longbench_qa_f1_score,0.4,The ground truth for fake news is established by an expert manually inspecting and labeling the tweets.,"[""Ground truth is not established in the paper""]",3935,False,0.9,1,4,0,topic_shared_guarded_mips_f050,14746,21888,0,1,1,87552,4,4,30.59332546661608,32.31797931808978,qasper/b1/sample000__topic_guarded_f050/public_score.json
+qasper,1,magicpig_l8_k90,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.041666666666666664,longbench_qa_f1_score,0.03571428571428571,"GhostVLAD is a deep learning approach that uses neural networks to improve language identification by aggregating frame-level features into utterance-level features, outperforming traditional methods like i-vectors.","[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,1,4,0,magicpig_l8_k90,43723,43776,0,1,1,0,,,87.13743169698864,91.1242274211254,qasper/b1/sample001__magicpig_l8_k90/public_score.json
+qasper,1,topic_guarded_f050,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.41379310344827586,longbench_qa_f1_score,0.4242424242424242,GhostVLAD is an extension of the NetVLAD approach that adds ghost clusters to map noisy or irrelevant content during feature aggregation.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,1,4,0,topic_shared_guarded_mips_f050,20066,29952,0,1,1,119808,4,4,37.89884423627518,40.243586238939315,qasper/b1/sample001__topic_guarded_f050/public_score.json
+qasper,1,magicpig_l8_k90,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 71.8% to 73.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,1,4,0,magicpig_l8_k90,28776,28800,0,1,1,0,,,58.73537902464159,61.39955187612213,qasper/b1/sample002__magicpig_l8_k90/public_score.json
+qasper,1,topic_guarded_f050,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 68.8% to 71.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,1,4,0,topic_shared_guarded_mips_f050,19102,28800,0,1,1,115200,4,4,41.632023767801,43.91236493177712,qasper/b1/sample002__topic_guarded_f050/public_score.json
+qasper,1,magicpig_l8_k90,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.18181818181818182,longbench_qa_f1_score,0.1764705882352941,"Contextual features such as user interactions, historical data, and semantic analysis of language are proposed to enhance the detection of abusive language.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,1,4,0,magicpig_l8_k90,29904,29952,0,1,1,0,,,59.88971423683688,62.580347456038,qasper/b1/sample003__magicpig_l8_k90/public_score.json
+qasper,1,topic_guarded_f050,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.48648648648648657,longbench_qa_f1_score,0.46153846153846156,"Context tweets, which include the tweets a user has replied to or quoted, are proposed as additional features to provide significant contextual information for detecting abusive language.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,1,4,0,topic_shared_guarded_mips_f050,22940,34560,0,1,1,138240,4,4,39.320355742936954,42.02508846204728,qasper/b1/sample003__topic_guarded_f050/public_score.json
+qasper,16,magicpig_l8_k90,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4166666666666667,longbench_qa_f1_score,0.46153846153846156,The ground truth for fake news is established by manually labeling tweets as containing fake news or not.,"[""Ground truth is not established in the paper""]",3935,False,0.9,16,4,0,magicpig_l8_k90,341944,350208,0,16,16,0,,,46.91434254008345,48.678208394907415,qasper/b16/sample000__magicpig_l8_k90/public_score.json
+qasper,16,topic_guarded_f050,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4210526315789474,longbench_qa_f1_score,0.45454545454545453,The ground truth for fake news is established through manual annotation by an expert.,"[""Ground truth is not established in the paper""]",3935,False,0.9,16,4,0,topic_shared_guarded_mips_f050,207919,276480,0,16,16,1105920,64,64,26.84699985734187,28.218080102931708,qasper/b16/sample000__topic_guarded_f050/public_score.json
+qasper,16,magicpig_l8_k90,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.04444444444444444,longbench_qa_f1_score,0.03773584905660377,"GhostVLAD is a pooling method that aggregates frame-level features into a single utterance-level feature, achieving better accuracy in language identification compared to other methods.","[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,16,4,0,magicpig_l8_k90,555206,571392,0,16,16,0,,,74.97531596641056,77.79232367896475,qasper/b16/sample001__magicpig_l8_k90/public_score.json
+qasper,16,topic_guarded_f050,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.3333333333333333,longbench_qa_f1_score,0.36734693877551017,GhostVLAD is an extension of NetVLAD that includes additional ghost clusters to reduce the impact of noisy or irrelevant features during pooling.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,16,4,0,topic_shared_guarded_mips_f050,361906,497664,0,16,16,1990656,64,64,41.17211351543665,43.60282770101912,qasper/b16/sample001__topic_guarded_f050/public_score.json
+qasper,16,magicpig_l8_k90,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.43749999999999994,The model outperforms the state of the art results by 0.8% to 1.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,16,4,0,magicpig_l8_k90,414899,423936,0,16,16,0,,,56.53095257258974,58.666461271001026,qasper/b16/sample002__magicpig_l8_k90/public_score.json
+qasper,16,topic_guarded_f050,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 68.8% to 71.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,16,4,0,topic_shared_guarded_mips_f050,329924,460800,0,16,16,1843200,64,64,44.02141499798745,46.324063007952645,qasper/b16/sample002__topic_guarded_f050/public_score.json
+qasper,16,magicpig_l8_k90,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.1764705882352941,longbench_qa_f1_score,0.16216216216216217,"Contextual features such as the history of interactions, user behavior patterns, and the broader conversation context are proposed to enhance the detection of abusive language.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,16,4,0,magicpig_l8_k90,517782,534528,0,16,16,0,,,69.43105646595359,72.01273026294075,qasper/b16/sample003__magicpig_l8_k90/public_score.json
+qasper,16,topic_guarded_f050,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.4615384615384615,longbench_qa_f1_score,0.4444444444444445,"Context tweets, which provide additional textual information from the tweets being replied to or quoted.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,16,4,0,topic_shared_guarded_mips_f050,226943,313344,0,16,16,1253376,64,64,25.609359352383763,27.13678840501234,qasper/b16/sample003__topic_guarded_f050/public_score.json
+qasper,2,magicpig_l8_k90,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4166666666666667,longbench_qa_f1_score,0.46153846153846156,The ground truth for fake news is established by manually labeling tweets as containing fake news or not.,"[""Ground truth is not established in the paper""]",3935,False,0.9,2,4,0,magicpig_l8_k90,43682,43776,0,2,2,0,,,45.77608491643332,47.793812273070216,qasper/b2/sample000__magicpig_l8_k90/public_score.json
+qasper,2,topic_guarded_f050,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4210526315789474,longbench_qa_f1_score,0.45454545454545453,The ground truth for fake news is established through manual labeling by an expert.,"[""Ground truth is not established in the paper""]",3935,False,0.9,2,4,0,topic_shared_guarded_mips_f050,25271,34560,0,2,2,138240,8,8,24.365837504621595,25.743030795129016,qasper/b2/sample000__topic_guarded_f050/public_score.json
+qasper,2,magicpig_l8_k90,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.041666666666666664,longbench_qa_f1_score,0.03571428571428571,"GhostVLAD is a deep learning approach that uses neural networks to improve language identification by aggregating frame-level features into utterance-level features, outperforming traditional methods like i-vectors.","[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,2,4,0,magicpig_l8_k90,87310,87552,0,2,2,0,,,88.45328795467503,92.36483038077131,qasper/b2/sample001__magicpig_l8_k90/public_score.json
+qasper,2,topic_guarded_f050,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.42857142857142855,longbench_qa_f1_score,0.3870967741935484,GhostVLAD is an extension of NetVLAD that adds ghost clusters to absorb noisy or irrelevant features during feature aggregation.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,2,4,0,topic_shared_guarded_mips_f050,39492,55296,0,2,2,221184,8,8,35.41835931898095,37.61041538999416,qasper/b2/sample001__topic_guarded_f050/public_score.json
+qasper,2,magicpig_l8_k90,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.2222222222222222,longbench_qa_f1_score,0.24489795918367344,"The model outperforms the state of the art results by 71.8% to 71.8% (the exact improvement is not specified in the text, but the range is given as 71.8%","[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,2,4,0,magicpig_l8_k90,108056,108288,0,2,2,0,,,110.25920227658935,115.20827079913579,qasper/b2/sample002__magicpig_l8_k90/public_score.json
+qasper,2,topic_guarded_f050,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 68.8% to 71.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,2,4,0,topic_shared_guarded_mips_f050,41282,57600,0,2,2,230400,8,8,40.0876050691586,42.38677599001676,qasper/b2/sample002__topic_guarded_f050/public_score.json
+qasper,2,magicpig_l8_k90,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.1764705882352941,longbench_qa_f1_score,0.1714285714285714,"Contextual features such as user interactions, historical data, and semantic analysis of language patterns are proposed to enhance the detection of abusive language.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,2,4,0,magicpig_l8_k90,62007,62208,0,2,2,0,,,62.79961918969639,65.56334523297846,qasper/b2/sample003__magicpig_l8_k90/public_score.json
+qasper,2,topic_guarded_f050,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.5,longbench_qa_f1_score,0.4736842105263157,"Context tweets, which include the tweets a user has replied to or quoted, are proposed as additional features to provide contextual information for detecting abusive language.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,2,4,0,topic_shared_guarded_mips_f050,44718,66816,0,2,2,267264,8,8,38.900460745207965,41.54672436392866,qasper/b2/sample003__topic_guarded_f050/public_score.json
+qasper,32,magicpig_l8_k90,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.5454545454545455,longbench_qa_f1_score,0.5185185185185185,"The ground truth for fake news is established by an external source, not by the authors of the paper.","[""Ground truth is not established in the paper""]",3935,False,0.9,32,4,0,magicpig_l8_k90,736919,774144,0,32,32,0,,,53.210109343519434,55.19686078792438,qasper/b32/sample000__magicpig_l8_k90/public_score.json
+qasper,32,topic_guarded_f050,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4210526315789474,longbench_qa_f1_score,0.45454545454545453,The ground truth for fake news is established through manual annotation by an expert.,"[""Ground truth is not established in the paper""]",3935,False,0.9,32,4,0,topic_shared_guarded_mips_f050,401192,552960,0,32,32,2211840,128,128,28.01394543540664,29.40862589608878,qasper/b32/sample000__topic_guarded_f050/public_score.json
+qasper,32,magicpig_l8_k90,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.0,longbench_qa_f1_score,0.0,GhostVLAD is a pooling method inspired by VLAD that aggregates frame-level features into a single utterance-level feature for language identification.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,32,4,0,magicpig_l8_k90,937597,995328,0,32,32,0,,,67.11427875980735,69.60766423610039,qasper/b32/sample001__magicpig_l8_k90/public_score.json
+qasper,32,topic_guarded_f050,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.3333333333333333,longbench_qa_f1_score,0.36734693877551017,GhostVLAD is an extension of NetVLAD that includes additional ghost clusters to reduce the impact of noisy or irrelevant features during pooling.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,32,4,0,topic_shared_guarded_mips_f050,695548,995328,0,32,32,3981312,128,128,45.63154550245963,48.07948126201518,qasper/b32/sample001__topic_guarded_f050/public_score.json
+qasper,32,magicpig_l8_k90,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 71.8% to 73.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,32,4,0,magicpig_l8_k90,880736,921600,0,32,32,0,,,63.404389285482466,65.79617690504529,qasper/b32/sample002__magicpig_l8_k90/public_score.json
+qasper,32,topic_guarded_f050,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 68.8% to 71.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,32,4,0,topic_shared_guarded_mips_f050,632166,921600,0,32,32,3686400,128,128,46.54564661090262,48.8689439590089,qasper/b32/sample002__topic_guarded_f050/public_score.json
+qasper,32,magicpig_l8_k90,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.21052631578947364,longbench_qa_f1_score,0.19047619047619047,Contextual features and the inclusion of conversational threads to capture the full context of abusive language.,"[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,32,4,0,magicpig_l8_k90,654953,700416,0,32,32,0,,,47.29010773845948,49.038778226822615,qasper/b32/sample003__magicpig_l8_k90/public_score.json
+qasper,32,topic_guarded_f050,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.4615384615384615,longbench_qa_f1_score,0.4444444444444445,"Context tweets, which provide additional textual information from the tweets being replied to or quoted.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,32,4,0,topic_shared_guarded_mips_f050,436966,626688,0,32,32,2506752,128,128,26.98235427448526,28.499312015017495,qasper/b32/sample003__topic_guarded_f050/public_score.json
+qasper,4,magicpig_l8_k90,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4166666666666667,longbench_qa_f1_score,0.46153846153846156,The ground truth for fake news is established by manually labeling tweets as containing fake news or not.,"[""Ground truth is not established in the paper""]",3935,False,0.9,4,4,0,magicpig_l8_k90,87072,87552,0,4,4,0,,,45.393712578574196,47.24273473396897,qasper/b4/sample000__magicpig_l8_k90/public_score.json
+qasper,4,topic_guarded_f050,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4210526315789474,longbench_qa_f1_score,0.45454545454545453,The ground truth for fake news is established through manual annotation by an expert.,"[""Ground truth is not established in the paper""]",3935,False,0.9,4,4,0,topic_shared_guarded_mips_f050,52250,69120,0,4,4,276480,16,16,24.74306592764333,26.07729212194681,qasper/b4/sample000__topic_guarded_f050/public_score.json
+qasper,4,magicpig_l8_k90,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.04444444444444444,longbench_qa_f1_score,0.03846153846153846,"GhostVLAD is a method that uses deep learning to aggregate frame-level features into utterance-level features for language identification, improving accuracy over traditional methods.","[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,4,4,0,magicpig_l8_k90,137412,138240,0,4,4,0,,,70.2298842575401,73.11125515401363,qasper/b4/sample001__magicpig_l8_k90/public_score.json
+qasper,4,topic_guarded_f050,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.41379310344827586,longbench_qa_f1_score,0.3529411764705882,GhostVLAD is an extension of NetVLAD that adds ghost clusters to aggregate frame-level features into utterance-level representations for language identification.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,4,4,0,topic_shared_guarded_mips_f050,96359,129024,0,4,4,516096,16,16,42.0736284176819,44.54506911896169,qasper/b4/sample001__topic_guarded_f050/public_score.json
+qasper,4,magicpig_l8_k90,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.5,The model outperforms the state of the art results by 0.8% to 3.0%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,4,4,0,magicpig_l8_k90,105465,105984,0,4,4,0,,,54.89814197947271,57.1548196231015,qasper/b4/sample002__magicpig_l8_k90/public_score.json
+qasper,4,topic_guarded_f050,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 68.8% to 71.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,4,4,0,topic_shared_guarded_mips_f050,83501,115200,0,4,4,460800,16,16,41.89693517400883,44.11620297213085,qasper/b4/sample002__topic_guarded_f050/public_score.json
+qasper,4,magicpig_l8_k90,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.21428571428571427,longbench_qa_f1_score,0.21428571428571427,"Contextual features such as user interaction history, temporal information, and semantic relationships between words are proposed.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,4,4,0,magicpig_l8_k90,91507,92160,0,4,4,0,,,47.006451102672145,48.90601460286416,qasper/b4/sample003__magicpig_l8_k90/public_score.json
+qasper,4,topic_guarded_f050,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.5,longbench_qa_f1_score,0.4736842105263157,"Context tweets, which include the tweets a user has replied to or quoted, are proposed as additional features to provide contextual information for detecting abusive language.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,4,4,0,topic_shared_guarded_mips_f050,96409,133632,0,4,4,534528,16,16,38.970449888147414,41.489646137924865,qasper/b4/sample003__topic_guarded_f050/public_score.json
+qasper,8,magicpig_l8_k90,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4166666666666667,longbench_qa_f1_score,0.46153846153846156,The ground truth for fake news is established by manually labeling tweets as containing fake news or not.,"[""Ground truth is not established in the paper""]",3935,False,0.9,8,4,0,magicpig_l8_k90,173152,175104,0,8,8,0,,,46.46651391778141,48.23255782085471,qasper/b8/sample000__magicpig_l8_k90/public_score.json
+qasper,8,topic_guarded_f050,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4210526315789474,longbench_qa_f1_score,0.45454545454545453,The ground truth for fake news is established through manual annotation by an expert.,"[""Ground truth is not established in the paper""]",3935,False,0.9,8,4,0,topic_shared_guarded_mips_f050,105434,138240,0,8,8,552960,32,32,26.820339562604204,28.18118650605902,qasper/b8/sample000__topic_guarded_f050/public_score.json
+qasper,8,magicpig_l8_k90,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.04444444444444444,longbench_qa_f1_score,0.037037037037037035,GhostVLAD is a pooling method that aggregates frame-level features into a single utterance-level feature by using a deep learning approach to enhance language identification accuracy.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,8,4,0,magicpig_l8_k90,281834,285696,0,8,8,0,,,73.69724179827608,76.51416622893885,qasper/b8/sample001__magicpig_l8_k90/public_score.json
+qasper,8,topic_guarded_f050,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.3333333333333333,longbench_qa_f1_score,0.36734693877551017,GhostVLAD is an extension of NetVLAD that includes additional ghost clusters to reduce the impact of noisy or irrelevant features during pooling.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,8,4,0,topic_shared_guarded_mips_f050,184970,248832,0,8,8,995328,32,32,42.035703188041225,44.465048488928005,qasper/b8/sample001__topic_guarded_f050/public_score.json
+qasper,8,magicpig_l8_k90,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 71.8% to 71.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,8,4,0,magicpig_l8_k90,228100,230400,0,8,8,0,,,60.873780514346436,63.19687853101641,qasper/b8/sample002__magicpig_l8_k90/public_score.json
+qasper,8,topic_guarded_f050,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.3636363636363637,longbench_qa_f1_score,0.3636363636363636,The proposed model outperforms the state-of-the-art results by 68.8% to 71.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,8,4,0,topic_shared_guarded_mips_f050,173908,239616,0,8,8,958464,32,32,46.52435562876053,48.89668795512989,qasper/b8/sample002__topic_guarded_f050/public_score.json
+qasper,8,magicpig_l8_k90,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.16666666666666666,longbench_qa_f1_score,0.16,Contextual features such as the surrounding text and user interaction history are proposed.,"[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,8,4,0,magicpig_l8_k90,136210,138240,0,8,8,0,,,36.11542185069993,37.46607778896578,qasper/b8/sample003__magicpig_l8_k90/public_score.json
+qasper,8,topic_guarded_f050,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.5,longbench_qa_f1_score,0.4736842105263157,"Context tweets, which include the tweets a user has replied to or quoted, are proposed as additional features to provide contextual information for detecting abusive language.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,8,4,0,topic_shared_guarded_mips_f050,196530,267264,0,8,8,1069056,32,32,41.80239448649809,44.37821219302714,qasper/b8/sample003__topic_guarded_f050/public_score.json
+qasper,anchor,full_attention,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4210526315789474,longbench_qa_f1_score,0.45454545454545453,The ground truth for fake news is established through manual annotation by an expert.,"[""Ground truth is not established in the paper""]",3935,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,0.8393798528704792,qasper/full_attention/sample000__full_attention/public_score.json
+qasper,anchor,full_attention,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.3125,longbench_qa_f1_score,0.35294117647058826,GhostVLAD is an extension of NetVLAD that includes additional ghost clusters to improve feature aggregation by reducing the impact of noisy or irrelevant features.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,1.5732723060064018,qasper/full_attention/sample001__full_attention/public_score.json
+qasper,anchor,full_attention,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 68.8% to 71.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,1.3573005441576242,qasper/full_attention/sample002__full_attention/public_score.json
+qasper,anchor,full_attention,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.6206896551724139,longbench_qa_f1_score,0.5806451612903226,"Context tweets, which provide additional contextual information by including the tweets that a user has replied to or quoted.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.0,4,1,0,original,0,0,0,0,0,0,,,0.0,1.1190011620055884,qasper/full_attention/sample003__full_attention/public_score.json
+qasper,anchor,naive_offload,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,0.4210526315789474,longbench_qa_f1_score,0.45454545454545453,The ground truth for fake news is established through manual annotation by an expert.,"[""Ground truth is not established in the paper""]",3935,False,0.9,4,1,0,naive_offload,15344640,61378560,0,3552,3552,0,,,22.146504160249606,26.077035777037963,qasper/naive_offload/sample000__naive_offload/public_score.json
+qasper,anchor,naive_offload,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,0.3333333333333333,longbench_qa_f1_score,0.36734693877551017,GhostVLAD is an extension of NetVLAD that includes ghost clusters to reduce the impact of noisy or irrelevant features during feature aggregation.,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273,False,0.9,4,1,0,naive_offload,22985856,91943424,0,2956,2956,0,,,33.53284513624385,39.62718013697304,qasper/naive_offload/sample001__naive_offload/public_score.json
+qasper,anchor,naive_offload,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,0.34782608695652173,longbench_qa_f1_score,0.37500000000000006,The model outperforms the state of the art results by 68.8% to 71.8%.,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323,False,0.9,4,1,0,naive_offload,28087200,112348800,0,3901,3901,0,,,40.65555987856351,47.3891487470828,qasper/naive_offload/sample002__naive_offload/public_score.json
+qasper,anchor,naive_offload,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,0.6206896551724139,longbench_qa_f1_score,0.5806451612903226,"Context tweets, which provide additional contextual information by including the tweets that a user has replied to or quoted.","[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924,False,0.9,4,1,0,naive_offload,15978816,63915264,0,2642,2642,0,,,23.31006192229688,27.865340592106804,qasper/naive_offload/sample003__naive_offload/public_score.json

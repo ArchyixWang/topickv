@@ -1,0 +1,17 @@
+{
+  "experiment_id": "topickv_e1a_20260811",
+  "comparison": "topic_kv_minus_key_only",
+  "tasks": 4,
+  "n": 80,
+  "macro_mean_topic_kv_score": 0.5203358047818945,
+  "macro_mean_key_only_score": 0.5121612016072912,
+  "macro_mean_paired_delta": 0.008174603174603175,
+  "stratified_paired_delta_ci95_low": -0.0021428571428571443,
+  "stratified_paired_delta_ci95_high": 0.025833333333333333,
+  "wins": 2,
+  "ties": 77,
+  "losses": 1,
+  "bootstrap_samples": 10000,
+  "seed": 20260811,
+  "execution_manifest_sha256": "e37395c12b9bcd49eb2ae1df3b259e9a7b1b40c4d4af4cc2515938210efa33f7"
+}

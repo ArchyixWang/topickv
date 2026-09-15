@@ -1,0 +1,36 @@
+{
+  "sample_index": 0,
+  "sample_id": "14e88916523197e066dbb743339685621db47c4beb503abb",
+  "source_index": 4,
+  "source_order": 0,
+  "length": 3411,
+  "answers": [
+    "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney",
+    "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney."
+  ],
+  "input": "Which Facebook pages did they look at?",
+  "original_prompt_tokens": 4378,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample000_14e88916523197e066dbb743339685621db47c4beb503abb.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney.",
+  "seconds": 101.95954585075378,
+  "score": 1,
+  "metric": "contains_normalized_answer",
+  "token_f1": 1.0,
+  "normalized_prediction": "foxnews cnn espn new york times time magazine huffington post weird news the guardian cartoon network cooking light home cooking adventure justin bieber nickelodeon spongebob disney",
+  "normalized_answers": [
+    "foxnews cnn espn new york times time magazine huffington post weird news the guardian cartoon network cooking light home cooking adventure justin bieber nickelodeon spongebob disney"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 1.0
+}

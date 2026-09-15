@@ -1,0 +1,60 @@
+﻿benchmark,sample_index,sample_id,source_index,input,answers_json,original_prompt_tokens
+gsm8k,0,gsm8k:test:0,0,Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?,"[""18""]",1333
+gsm8k,1,gsm8k:test:1,1,A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?,"[""3""]",1295
+gsm8k,2,gsm8k:test:2,2,"Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?","[""70000""]",1326
+gsm8k,3,gsm8k:test:3,3,James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?,"[""540""]",1304
+mmlu,0,mmlu:abstract_algebra:0,0,"Find the degree for the given field extension Q(sqrt(2), sqrt(3), sqrt(18)) over Q.
+A. 0
+B. 4
+C. 2
+D. 6
+","[""B""]",360
+mmlu,1,mmlu:anatomy:0,1,"A lesion causing compression of the facial nerve at the stylomastoid foramen will cause ipsilateral
+A. paralysis of the facial muscles.
+B. paralysis of the facial muscles and loss of taste.
+C. paralysis of the facial muscles, loss of taste and lacrimation.
+D. paralysis of the facial muscles, loss of taste, lacrimation and decreased salivation.
+","[""A""]",371
+mmlu,2,mmlu:business_ethics:0,2,"_______ such as bitcoin are becoming increasingly mainstream and have a whole host of associated ethical implications, for example, they are______ and more ______. However, they have also been used to engage in _______.
+A. Cryptocurrencies, Expensive, Secure, Financial Crime
+B. Traditional currency, Cheap, Unsecure, Charitable giving
+C. Cryptocurrencies, Cheap, Secure, Financial crime
+D. Traditional currency, Expensive, Unsecure, Charitable giving
+","[""C""]",597
+mmlu,3,mmlu:computer_security:0,3,"Which of the following styles of fuzzer is more likely to explore paths covering every line of code in the following program?
+A. Generational
+B. Blackbox
+C. Whitebox
+D. Mutation-based
+","[""C""]",367
+mmlu,4,mmlu:high_school_world_history:0,4,"This question refers to the following information.
+No task is more urgent than that of preserving peace. Without peace our independence means little. The rehabilitation and upbuilding of our countries will have little meaning. Our revolutions will not be allowed to run their course. What can we do? We can do much! We can inject the voice of reason into world affairs. We can mobilize all the spiritual, all the moral, all the political strength of Asia and Africa on the side of peace. Yes, we! We, the peoples of Asia and Africa, 1.4 billion strong.
+Indonesian leader Sukarno, keynote address to the Bandung Conference, 1955
+The passage above is most associated with which of the following developments?
+A. The formation of the non-aligned movement
+B. Global disarmanent and nuclear non-proliferation
+C. The Green Revolution in agriculture
+D. Mobilization of pan-Asian ideology
+","[""A""]",1297
+mmlu,5,mmlu:machine_learning:0,5,"Statement 1| Linear regression estimator has the smallest variance among all unbiased estimators. Statement 2| The coefficients α assigned to the classifiers assembled by AdaBoost are always non-negative.
+A. True, True
+B. False, False
+C. True, False
+D. False, True
+","[""D""]",667
+mmlu,6,mmlu:professional_law:0,6,"One afternoon, a pilot was flying a small airplane when it suddenly ran out of gas. As he was coming in for an emergency landing, the plane crossed into a neighboring state at a very low altitude. At this time, a 9-year-old boy was walking to school when he was struck and injured by an object, which may have fallen from the plane. In federal court, a negligence suit was brought against the pilot by the father of the boy for his son. Accompanied by his father, the boy had visited an attorney for preliminary discussions regarding the case. However, the father did not retain the attorney to represent his son in the lawsuit. Instead, the father hired another lawyer to handle the case. At trial, the pilot's attorney calls the consulting attorney to testify what the boy had said to him regarding his physical condition during the consultation that the attorney had had with the boy and his father. The attorney's testimony is
+A. admissible, because the attorney-client privilege was waived by the filing of the lawsuit.
+B. admissible, because there is no privilege of confidentiality when a person other than the client is present at the attorney-client consultation.
+C. inadmissible, because the attorney-client privilege prevents such a breach of confidential communications.
+D. inadmissible, because it was a statement of physical condition not made for the purpose of obtaining medical treatment.
+","[""C""]",1689
+mmlu,7,mmlu:sociology:0,7,"Mass-society theory suggests that:
+A. the content of the media is determined by market forces
+B. the subordinate classes are dominated by the ideology of the ruling class
+C. the media manipulate 'the masses' as vulnerable, passive consumers
+D. audiences make selective interpretations of media messages
+","[""C""]",443
+qasper,0,3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12,0,How is the ground truth for fake news established?,"[""Ground truth is not established in the paper""]",3935
+qasper,1,db6c4d611b78c840972b57ee0b245003566b982feaff1084,1,What is the GhostVLAD approach?,"[""extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters"", ""An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content.""]",3273
+qasper,2,e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818,2,By how much does their model outperform the state of the art results?,"[""the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)""]",4323
+qasper,3,9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9,3,What additional features and context are proposed?,"[""using tweets that one has replied or quoted to as contextual information"", ""text sequences of context tweets""]",2924

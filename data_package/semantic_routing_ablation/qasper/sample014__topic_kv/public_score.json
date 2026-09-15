@@ -1,0 +1,37 @@
+{
+  "sample_index": 14,
+  "sample_id": "04af9dc96013a1bc7faecbc589f7ea5c207e92c7d9a3495e",
+  "source_index": 22,
+  "source_order": 18,
+  "length": 3716,
+  "answers": [
+    " MT system on the data released by BIBREF11",
+    "Transformer base, two-pass CADec model"
+  ],
+  "input": "what was the baseline?",
+  "original_prompt_tokens": 5130,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample014_04af9dc96013a1bc7faecbc589f7ea5c207e92c7d9a3495e.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The baseline was a sentence-level translation model trained on 6m instances.",
+  "seconds": 75.8526394367218,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.2,
+  "normalized_prediction": "the baseline was a sentence level translation model trained on 6m instances",
+  "normalized_answers": [
+    "mt system on the data released by bibref11",
+    "transformer base two pass cadec model"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.14285714285714285
+}

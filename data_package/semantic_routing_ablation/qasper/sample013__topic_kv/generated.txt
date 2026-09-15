@@ -1,0 +1,1 @@
+The paper states that the multitask learning approach improved the state-of-the-art performance, but it does not specify the exact percentage or point improvement. Therefore, the answer is: **The paper does not specify the exact improvement percentage.**

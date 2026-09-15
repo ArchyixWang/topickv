@@ -1,0 +1,37 @@
+{
+  "sample_index": 19,
+  "sample_id": "39352d304bd452de69fcc492ad458b72614e329b4509eb48",
+  "source_index": 28,
+  "source_order": 24,
+  "length": 1856,
+  "answers": [
+    "Unanswerable",
+    "LF-MMI Attention\nSeq2Seq \nRNN-T \nChar E2E LF-MMI \nPhone E2E LF-MMI \nCTC + Gram-CTC"
+  ],
+  "input": "what were the baselines?",
+  "original_prompt_tokens": 2759,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample019_39352d304bd452de69fcc492ad458b72614e329b4509eb48.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The baselines were conventional ASR systems with independently learned components like acoustic models, graph structures, and pronunciation models.",
+  "seconds": 51.78131723403931,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.0,
+  "normalized_prediction": "the baselines were conventional asr systems with independently learned components like acoustic models graph structures and pronunciation models",
+  "normalized_answers": [
+    "lf mmi attention seq2seq rnn t char e2e lf mmi phone e2e lf mmi ctc gram ctc",
+    "unanswerable"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.0
+}

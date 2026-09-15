@@ -1,0 +1,35 @@
+{
+  "sample_index": 15,
+  "sample_id": "048c12357868d908dfb979ef3c5c6cf7f6d85053acf1cac4",
+  "source_index": 33,
+  "source_order": 33,
+  "length": 4467,
+  "answers": [
+    "It provides cover for the war and allows supporters of the illegal war to point to it."
+  ],
+  "input": "What does the new Iraqi Body Count organization do?",
+  "original_prompt_tokens": 5761,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/multifieldqa_en/sample015_048c12357868d908dfb979ef3c5c6cf7f6d85053acf1cac4.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The new Iraqi Body Count organization provides cover for the war and allows supporters of the illegal war to point to it and insist/slur \"Things aren't so bad!\"",
+  "seconds": 110.35786533355713,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.6808510638297872,
+  "normalized_prediction": "the new iraqi body count organization provides cover for the war and allows supporters of the illegal war to point to it and insist slur things aren t so bad",
+  "normalized_answers": [
+    "it provides cover for the war and allows supporters of the illegal war to point to it"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.7000000000000001
+}

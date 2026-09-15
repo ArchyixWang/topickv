@@ -1,0 +1,35 @@
+{
+  "sample_index": 5,
+  "sample_id": "4db5bcd1d49fce674507d9128850eb71b808b7dc4246e882",
+  "source_index": 8,
+  "source_order": 8,
+  "length": 3964,
+  "answers": [
+    "St Patrick's College"
+  ],
+  "input": "Where did Helena Carroll's father study?",
+  "original_prompt_tokens": 6152,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/2wikimqa/sample005_4db5bcd1d49fce674507d9128850eb71b808b7dc4246e882.txt",
+  "strategy": "key_only",
+  "effective_scheduler": "topic_shared_fixed_radius_a05",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "At the Central School, which later became the Webber Douglas Academy of Dramatic Art London.",
+  "seconds": 99.1115894317627,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.0,
+  "normalized_prediction": "at the central school which later became the webber douglas academy of dramatic art london",
+  "normalized_answers": [
+    "st patrick s college"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.0
+}

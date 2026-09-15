@@ -1,0 +1,35 @@
+{
+  "sample_index": 5,
+  "sample_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+  "source_index": 9,
+  "source_order": 5,
+  "length": 4212,
+  "answers": [
+    "simply averaging the predictions from the constituent single models"
+  ],
+  "input": "How does their ensemble method work?",
+  "original_prompt_tokens": 5275,
+  "prompt_truncated": false,
+  "prompt_file": "/path/to/topic_kv_workspace/topic-kv-20260713/outputs/topickv_e1a_20260811/qasper/sample005_91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0.txt",
+  "strategy": "topic_kv",
+  "effective_scheduler": "topic_shared_guarded_mips_f050",
+  "effective_candidate_multiplier": 4,
+  "effective_max_retrieved_tokens": 0,
+  "effective_topic_scorer": "tf_cosine",
+  "effective_topic_prototypes_per_segment": 4,
+  "effective_topic_min_segments": 20,
+  "effective_topic_protected_fraction": 1.0,
+  "effective_topic_fusion_weight": 8.0,
+  "effective_topic_confidence_margin": 0.15,
+  "generated": "The ensemble method works by averaging the predictions from selected single models, choosing the best performing models iteratively.",
+  "seconds": 84.58826041221619,
+  "score": 0,
+  "metric": "contains_normalized_answer",
+  "token_f1": 0.5185185185185185,
+  "normalized_prediction": "the ensemble method works by averaging the predictions from selected single models choosing the best performing models iteratively",
+  "normalized_answers": [
+    "simply averaging the predictions from the constituent single models"
+  ],
+  "longbench_metric": "longbench_qa_f1_score",
+  "longbench_score": 0.4545454545454545
+}
