@@ -19,14 +19,6 @@ East China Normal University, Shanghai, China.
 - **Conference dates:** December 27, 2026 – January 2, 2027.
 - **Conference website:** [ISPA 2026](https://ieee-ai-for-science.org/2026/ispa/).
 
-## Method
-
-1. Build one shared tree over contiguous offloaded KV blocks, with hidden-state prototypes and layer/head-specific key statistics.
-2. Route each decode query through the hierarchy and combine local candidates with a global approximate-search fallback.
-3. Rerank candidates with the original query–key scores and select Top-K independently for each query head.
-4. Union selected positions across query heads sharing a KV head, then gather each retained KV row for CPU attention.
-5. Merge CPU and GPU attention outputs using their log-sum-exp states.
-
 ## Reported results
 
 The same 80 prompts from Qasper, 2WikiMQA, HotpotQA, and MultiFieldQA-en are evaluated with three models and six strategies, giving **1,440 runs**. Sparse strategies use 90% prompt-KV offloading and K = 4 selections per query head.
