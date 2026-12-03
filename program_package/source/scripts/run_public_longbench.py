@@ -394,6 +394,12 @@ def load_longbench_rows(args: argparse.Namespace) -> list[dict[str, Any]]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run public LongBench samples.")
     parser.add_argument("--model-path", required=True)
+    parser.add_argument(
+        "--model-family",
+        choices=["qwen", "llama", "mistral", "ministral"],
+        default="qwen",
+        help="Inference adapter matching the checkpoint architecture.",
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--dataset-name", default="THUDM/LongBench")
     parser.add_argument(
@@ -518,6 +524,8 @@ def main() -> None:
         json.dumps(
             {
                 "dataset_name": args.dataset_name,
+                "model_family": args.model_family,
+                "model_path": str(args.model_path),
                 "task": args.task,
                 "split": args.split,
                 "num_loaded_samples": len(rows),
@@ -595,7 +603,7 @@ def main() -> None:
             sys.argv = [
                 "run_topic_trace.py",
                 "--model-family",
-                "qwen",
+                args.model_family,
                 "--model-path",
                 args.model_path,
                 "--prompt-file",

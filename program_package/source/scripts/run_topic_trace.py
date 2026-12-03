@@ -1,7 +1,8 @@
-"""Run a TopicKV generation while recording retrieval trace signals.
+"""Run a HiKV generation while recording Topic-KV trace signals.
 
-This entrypoint records where retrieved tokens land in prompt segments and how
-those segments relate to the semantic working set.
+This entrypoint does not change retrieval behavior. It records where HiKV's
+retrieved tokens land in prompt segments and how those segments relate to a
+simple text-topic working set.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ import json
 import sys
 import time
 from pathlib import Path
+from typing import Literal
 
 try:
     import resource
@@ -23,6 +25,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from models.llama import LlamaInference, LlamaInferenceConfig
+from models.ministral import MinstralInference, MinstralInferenceConfig
 from models.qwen import Qwen3Inference, Qwen3InferenceConfig
 from models.utils import sample_token
 from topic_kv import (
@@ -54,7 +58,9 @@ def peak_rss_bytes() -> int | None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run Topic-KV trace experiment.")
     parser.add_argument(
-        "--model-family", choices=["qwen"], required=True
+        "--model-family",
+        choices=["qwen", "llama", "mistral", "ministral"],
+        required=True,
     )
     parser.add_argument("--model-path", required=True)
     parser.add_argument("--dtype", choices=["float16", "bfloat16"], default=None)
@@ -177,6 +183,7 @@ def parse_args() -> argparse.Namespace:
             "topic_shared_lexical_bonus_b025",
             "topic_shared_guarded_mips_f050",
             "topic_shared_guarded_mips_f075",
+            "topic_shared_flat_page",
             "naive_random",
             "naive_offload",
             "magicpig_l8_k90",
@@ -228,18 +235,39 @@ def build_engine(args: argparse.Namespace):
     )
     if args.dtype is not None:
         common["dtype"] = getattr(torch, args.dtype)
-    return Qwen3Inference(Qwen3InferenceConfig(**common))
+    if args.model_family == "qwen":
+        return Qwen3Inference(Qwen3InferenceConfig(**common))
+    if args.model_family == "llama":
+        return LlamaInference(LlamaInferenceConfig(**common))
+    if args.model_family == "mistral":
+        # Mistral-7B-Instruct-v0.3 uses the standard Llama-style decoder stack
+        # and has sliding_window=null. Its projections, RMSNorm, MLP, and RoPE
+        # path are therefore compatible with this implementation.
+        return LlamaInference(LlamaInferenceConfig(**common))
+    if args.model_family == "ministral":
+        return MinstralInference(MinstralInferenceConfig(**common))
+    raise ValueError(f"Unsupported model family: {args.model_family}")
 
 
-def tokenize_prompt(engine, prompt: str):
+def tokenize_prompt(
+    engine, prompt: str, model_family: Literal["qwen", "llama", "mistral", "ministral"]
+):
     messages = [{"role": "user", "content": prompt}]
-    tokenized = engine.tokenizer.apply_chat_template(
-        messages,
-        tokenize=True,
-        add_generation_prompt=True,
-        return_tensors="pt",
-        enable_thinking=False,
-    )
+    if model_family == "qwen":
+        tokenized = engine.tokenizer.apply_chat_template(
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_tensors="pt",
+            enable_thinking=False,
+        )
+    else:
+        tokenized = engine.tokenizer.apply_chat_template(
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_tensors="pt",
+        )
     input_ids = tokenized.input_ids if hasattr(tokenized, "input_ids") else tokenized
     return input_ids.to(engine.device)
 
@@ -255,7 +283,7 @@ def main() -> None:
     warmup_s = 0.0
     if args.warmup_tokens > 0:
         warmup_t0 = time.perf_counter()
-        warmup_ids = tokenize_prompt(engine, prompt)[
+        warmup_ids = tokenize_prompt(engine, prompt, args.model_family)[
             :, : args.warmup_tokens
         ]
         warmup_logits = engine.prefill(warmup_ids)
@@ -282,7 +310,7 @@ def main() -> None:
 
     engine.kv_cache.clear()
     engine.kv_cache.reset_perf_stats()
-    input_ids = tokenize_prompt(engine, prompt)
+    input_ids = tokenize_prompt(engine, prompt, args.model_family)
     prompt_token_ids = input_ids[0].detach().cpu().tolist()
     segments = build_fixed_token_segments(
         prompt_token_ids, engine.tokenizer, args.segment_size
@@ -333,6 +361,7 @@ def main() -> None:
         "topic_shared_lexical_bonus_b025",
         "topic_shared_guarded_mips_f050",
         "topic_shared_guarded_mips_f075",
+        "topic_shared_flat_page",
     }:
         shared_config = {
             "topic_shared_hierarchical": ("semantic", "key_bound", 0.0, 0.8, 1, 0.0, 0),
@@ -400,6 +429,11 @@ def main() -> None:
             "topic_shared_guarded_mips_f075": (
                 "fixed", "semantic_centered_bound", 0.25, 0.8, 64, 0.5, 1, 0.75
             ),
+            # Flat-page control: score every 256-token page independently,
+            # with the same semantic-radius route signal and exact reranking.
+            "topic_shared_flat_page": (
+                "fixed", "flat_page", 0.25, 0.8, 64, 0.5, 0, 0.50
+            ),
         }
         shared_values = shared_config[args.scheduler]
         (
@@ -416,7 +450,11 @@ def main() -> None:
             float(fallback_override[0]) if fallback_override else args.topic_fallback_fraction
         )
         scheduler = SharedHiddenTopicKVScheduler(
-            leaf_size=args.topic_leaf_size,
+            leaf_size=(
+                args.topic_max_region_size
+                if args.scheduler == "topic_shared_flat_page"
+                else args.topic_leaf_size
+            ),
             max_region_size=args.topic_max_region_size,
             scan_fraction=args.topic_scan_fraction,
             fallback_fraction=fallback_fraction,

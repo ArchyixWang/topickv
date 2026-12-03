@@ -99,6 +99,71 @@ class TopicTreeTest(unittest.TestCase):
         self.assertTrue(all(len(set(row)) == 9 for row in routed.tolist()))
 
 
+class FlatPageRouteTest(unittest.TestCase):
+    def test_flat_route_scans_ranked_fixed_pages_within_budget(self) -> None:
+        keys = torch.tensor(
+            [[[1.0, 0.0], [0.9, 0.0], [0.8, 0.0], [0.7, 0.0],
+              [0.0, 1.0], [0.0, 0.9], [0.0, 0.8], [0.0, 0.7]]]
+        )
+        indices = torch.arange(8)
+        hidden = torch.randn(8, 3)
+        tree = SharedSemanticTree.build(
+            hidden, indices, leaf_size=4, topology_mode="fixed"
+        )
+        stats = LayerRegionStatistics.build(keys, tree)
+        queries = torch.tensor([[0.0, 1.0]])
+        routed = stats.route_flat_pages_batch(tree, 0, queries, scan_budget=5)
+
+        self.assertEqual(len(routed), 1)
+        self.assertEqual(routed[0].numel(), 5)
+        self.assertEqual(len(set(routed[0].tolist())), 5)
+        self.assertTrue(set(routed[0].tolist()).issubset(set(range(8))))
+        self.assertEqual(routed[0][:4].tolist(), [4, 5, 6, 7])
+
+    def test_flat_page_scheduler_keeps_candidate_and_fallback_budgets(self) -> None:
+        cache = FakeCache()
+        cache.indices = torch.arange(24, dtype=torch.long)
+        class LocalGlobalIndex:
+            calls = 0
+
+            def search_ranked_per_query(
+                self, layer_idx, head_idx, queries, top_k, batch_idx=0
+            ):
+                del layer_idx, head_idx, batch_idx
+                self.calls += 1
+                return [list(range(top_k)) for _ in range(queries.size(0))]
+
+        index = LocalGlobalIndex()
+        scheduler = SharedHiddenTopicKVScheduler(
+            leaf_size=4,
+            max_region_size=4,
+            scan_fraction=0.5,
+            fallback_fraction=0.5,
+            routing_mode="flat_page",
+            semantic_fusion_weight=0.25,
+            radius_penalty=0.5,
+        )
+        scheduler.set_prefill_hidden_states(torch.randn(1, 24, 5))
+        scheduler.prepare_offload(cache.indices)
+        scheduler.register_layer_keys(0, cache.keys, cache.indices)
+
+        ranked = scheduler.rank_candidates_per_query(
+            layer_idx=0,
+            kv_head_idx=0,
+            queries=torch.tensor([[1.0, 0.0, 0.0]]),
+            top_k=8,
+            cpu_cache=cache,
+            indexer=index,
+        )
+
+        self.assertEqual(len(ranked), 1)
+        self.assertEqual(len(ranked[0]), 8)
+        self.assertEqual(index.calls, 1)
+        counters = scheduler.get_stats()
+        self.assertEqual(counters["scanned_token_refs"], 12)
+        self.assertEqual(counters["fallback_candidate_refs"], 4)
+
+
 class StandaloneSchedulerTest(unittest.TestCase):
     def setUp(self) -> None:
         self.cache = FakeCache()
@@ -180,7 +245,7 @@ class StandaloneSchedulerTest(unittest.TestCase):
         )
         self.assertEqual(scheduler.topic_source, "naive_offload")
         self.assertTrue(scheduler.returns_all_tokens)
-        self.assertEqual([len(items) for items in ranked], [13, 13])
+        self.assertEqual([len(items) for items in ranked], [len(self.cache.indices)] * 2)
         self.assertEqual(ranked[0], self.cache.indices.tolist())
 
 
@@ -442,7 +507,7 @@ class SharedHiddenTopicKVTest(unittest.TestCase):
             routing_mode="lexical_centered_bound",
             token_to_segment={100 + i: i // 2 for i in range(8)},
         )
-        scheduler.set_prefill_hidden_states(self.hidden[:, :8])
+        scheduler.set_prefill_hidden_states(self.hidden)
         scheduler.prepare_offload(self.cache.indices[:8])
         scheduler.update_active_segments(0, [(0, 1.0)])
         tree = scheduler._trees[0]

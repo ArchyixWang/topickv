@@ -1,28 +1,37 @@
-# Recorded Experiment Environment
+# Environment and experiment settings
 
-The frozen per-run metadata records the following environment for the TopicKV
-experiments:
+## Current three-model experiments
 
-- model: Qwen3-8B;
-- dtype: bfloat16;
-- GPU: NVIDIA GeForce RTX 3090;
-- PyTorch: 2.6.0+cu124;
-- CUDA runtime: 12.4;
-- maximum sequence length: 8192 tokens;
-- maximum generation length: 48 tokens;
-- KV-cache offload ratio: 0.9;
-- timing: CUDA-synchronized;
-- primary frozen budget: B=4 per query head;
-- candidate multiplier: 4;
-- seed: 20260811 for the four-task semantic-routing ablation.
+The current manuscript uses Qwen3-8B, Llama-3.1-8B-Instruct, and Mistral-7B-Instruct-v0.3. The frozen manifests are in `source/configs/`.
 
-The packaged source supports Python >=3.11 as declared in `pyproject.toml`.
-Exact low-level timing is environment-sensitive and should not be
-compared across different GPUs, CUDA/PyTorch builds, CPU-memory systems, or
-scheduler configurations.
+| Setting | Recorded value |
+|---|---|
+| GPU | NVIDIA RTX 3090, 24 GiB |
+| Model dtype | BF16 |
+| Batch size | 1 |
+| Maximum sequence length | 8,192 tokens |
+| Maximum generation length | 48 tokens, stopping at EOS |
+| Prompt-KV offload ratio | 0.9, except Full Attention |
+| Sparse selection budget | K = 4 per query head |
+| Candidate multiplier | 4 for HNSW, LSH, Flat-Page and TopicKV |
+| Shared tree leaf size | 64 tokens |
+| Maximum accepted region size | 256 tokens |
+| Local scan fraction | 0.25 |
+| TopicKV global-fallback fraction | 0.5 |
+| Matrix seed | 20261006 |
 
-External resources not distributed in this package:
+The selected-row metric divides accumulated post-GQA K/V row pairs by `generated_tokens - 1`, the number of subsequent decode steps. Task means receive equal weight in the reported macro result.
 
-- the Qwen3-8B model checkpoint and tokenizer;
-- LongBench dataset files;
-- CUDA toolkit/driver and compatible FlashInfer wheels.
+## Software
+
+The source requires Python >=3.11. `source/pyproject.toml` declares runtime dependencies including PyTorch >=2.6.0 and Transformers >=4.57.3. These are compatibility requirements, not an exact lockfile for the historical experiment environment.
+
+FlashInfer is optional. Its absence or unsupported hardware selects the PyTorch attention and merge fallback paths. Install an appropriate CUDA build if using FlashInfer, and compare timings only with the same backend and hardware configuration. The prototype currently does not demonstrate a latency or GPU peak-memory advantage.
+
+## External inputs
+
+Model checkpoints, tokenizer files, LongBench data, CUDA drivers and CUDA-specific binary packages are not included. HNSW source builds require a working C++ compiler. Full inference needs a GPU environment; compact numerical-result inspection uses only Python's standard library.
+
+## Historical environment record
+
+The earlier Qwen-only artifact recorded PyTorch 2.6.0+cu124, CUDA 12.4 and semantic-routing-ablation seed 20260811. Those settings describe the earlier experiment and are not an exact software lock for all three current models.

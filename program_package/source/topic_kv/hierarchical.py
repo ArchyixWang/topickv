@@ -670,10 +670,8 @@ class LayerRegionStatistics:
                 block - centroid.unsqueeze(1), dim=2
             ).amax(dim=1)
 
-        # Internal nodes are appended after leaves during tree construction.
-        # Aggregate in reverse creation order so every child score is ready
-        # before its parent is used for routing.
-        for node_id in range(len(tree.nodes) - 1, -1, -1):
+        # Children are created before parents, so creation order is bottom-up.
+        for node_id in range(len(tree.nodes)):
             node = tree.nodes[node_id]
             if node.is_leaf:
                 continue
@@ -809,6 +807,70 @@ class LayerRegionStatistics:
             routed.append(torch.cat(selected) if selected else torch.empty(0, dtype=torch.long))
         return routed
 
+    def route_flat_pages_batch(
+        self,
+        tree: SharedSemanticTree,
+        head_idx: int,
+        queries: torch.Tensor,
+        scan_budget: int,
+        semantic_scores: torch.Tensor | None = None,
+        semantic_weight: float = 0.0,
+        radius_penalty: float = 0.0,
+    ) -> list[torch.Tensor]:
+        """Select fixed pages by their independent MIPS upper bounds.
+
+        Unlike ``route_positions_batch``, this scores every page and never
+        traverses internal nodes. Pages are the contiguous leaves supplied by
+        ``tree``; the binary nodes exist only to reuse the region-statistics
+        representation and are ignored by this route.
+        """
+        if queries.ndim != 2:
+            raise ValueError("queries must have shape [Q, D]")
+        scan_budget = min(max(int(scan_budget), 1), tree.token_indices.numel())
+        queries = queries.float()
+        page_ids = tree.leaf_ids
+        centroids = self.centroids[head_idx, page_ids]
+        radii = self.radii[head_idx, page_ids]
+        query_norms = torch.linalg.vector_norm(queries, dim=1, keepdim=True)
+        page_scores = queries @ centroids.T + query_norms * radii.unsqueeze(0)
+        if radius_penalty > 0.0:
+            page_scores -= radius_penalty * query_norms * radii.unsqueeze(0)
+        if semantic_scores is not None and semantic_weight > 0.0:
+            if semantic_scores.ndim == 1:
+                semantic_scores = semantic_scores.unsqueeze(0).expand(
+                    queries.size(0), -1
+                )
+            if semantic_scores.shape[1] == len(tree.nodes):
+                semantic_scores = semantic_scores[:, page_ids]
+            if semantic_scores.shape != page_scores.shape:
+                raise ValueError("semantic_scores must align with flat pages")
+            semantic_min = semantic_scores.amin(dim=1, keepdim=True)
+            semantic_range = (
+                semantic_scores.amax(dim=1, keepdim=True) - semantic_min
+            ).clamp_min(1e-6)
+            semantic_unit = (semantic_scores - semantic_min) / semantic_range
+            radius_component = query_norms * radii.unsqueeze(0)
+            page_scores += semantic_weight * (semantic_unit - 0.5) * radius_component
+
+        routed: list[torch.Tensor] = []
+        for query_idx in range(queries.size(0)):
+            order = torch.argsort(
+                page_scores[query_idx], descending=True, stable=True
+            ).tolist()
+            selected: list[torch.Tensor] = []
+            remaining = scan_budget
+            for page_offset in order:
+                if remaining <= 0:
+                    break
+                node = tree.nodes[page_ids[page_offset]]
+                take = min(node.end - node.start, remaining)
+                selected.append(torch.arange(node.start, node.start + take))
+                remaining -= take
+            routed.append(
+                torch.cat(selected) if selected else torch.empty(0, dtype=torch.long)
+            )
+        return routed
+
 
 @dataclass
 class SharedHiddenTopicKVScheduler:
@@ -858,6 +920,7 @@ class SharedHiddenTopicKVScheduler:
             "semantic_centered_bound",
             "lexical_centered_bound",
             "lexical_bonus_bound",
+            "flat_page",
         }:
             raise ValueError(f"unsupported routing_mode: {self.routing_mode}")
         if self.semantic_fusion_weight < 0.0:
@@ -887,6 +950,8 @@ class SharedHiddenTopicKVScheduler:
             "fallback_candidate_refs": 0,
             "semantic_query_updates": 0,
             "semantic_fusion_route_calls": 0,
+            "local_score_seconds": 0.0,
+            "candidate_rerank_seconds": 0.0,
             "oracle_candidate_hits": 0,
             "oracle_candidate_total": 0,
             "oracle_topic_segment_hits": 0,
@@ -1017,10 +1082,8 @@ class SharedHiddenTopicKVScheduler:
                 ),
                 default=0.0,
             )
-        # Internal nodes are appended after leaves during tree construction.
-        # Aggregate in reverse creation order so every child score is ready
-        # before its parent is used for routing.
-        for node_id in range(len(tree.nodes) - 1, -1, -1):
+        # Children are created before parents, so creation order is bottom-up.
+        for node_id in range(len(tree.nodes)):
             node = tree.nodes[node_id]
             if node.is_leaf:
                 continue
@@ -1057,11 +1120,27 @@ class SharedHiddenTopicKVScheduler:
             max(topic_k, int(math.ceil(token_indices.numel() * self.scan_fraction))),
         )
         queries = queries.float()
+        flat_page_count = 0
         if self.routing_mode == "uniform":
             uniform_positions = self._uniform_scan_positions(
                 token_indices.numel(), scan_budget
             )
             routed = [uniform_positions.clone() for _ in range(queries.size(0))]
+        elif self.routing_mode == "flat_page":
+            semantic_query = self._semantic_queries.get(batch_idx)
+            if semantic_query is None:
+                raise RuntimeError("flat-page semantic scoring requires a semantic query")
+            semantic_scores = tree.semantic_prototypes @ semantic_query
+            routed = layer_stats.route_flat_pages_batch(
+                tree,
+                kv_head_idx,
+                queries,
+                scan_budget,
+                semantic_scores=semantic_scores,
+                semantic_weight=self.semantic_fusion_weight,
+                radius_penalty=self.radius_penalty,
+            )
+            flat_page_count = len(tree.leaf_ids)
         else:
             semantic_scores = None
             if self.routing_mode in {
@@ -1122,6 +1201,7 @@ class SharedHiddenTopicKVScheduler:
         results: list[list[int]] = []
         head_keys = keys[kv_head_idx]
         for query_idx, positions in enumerate(routed):
+            local_started = time.perf_counter()
             local_scores = head_keys[positions].float() @ queries[query_idx]
             local_take = min(candidate_budget, positions.numel())
             if local_take > 0:
@@ -1131,6 +1211,8 @@ class SharedHiddenTopicKVScheduler:
                 local_tokens_ranked = token_indices[positions[local_order]].tolist()
             else:
                 local_tokens_ranked = []
+            local_seconds = time.perf_counter() - local_started
+            rerank_started = time.perf_counter()
             pool = list(
                 dict.fromkeys(
                     int(token)
@@ -1156,11 +1238,17 @@ class SharedHiddenTopicKVScheduler:
                 ranked = [pool[offset] for offset in order[:candidate_budget]]
             else:
                 ranked = []
+            rerank_seconds = time.perf_counter() - rerank_started
             results.append(ranked)
             with self._lock:
+                self._stats["local_score_seconds"] += local_seconds
+                self._stats["candidate_rerank_seconds"] += rerank_seconds
                 previous = int(self._stats["route_calls"])
                 self._stats["route_calls"] += 1
-                self._stats["regions_scored"] += len(tree.nodes)
+                self._stats["regions_scored"] += (
+                    flat_page_count if self.routing_mode == "flat_page"
+                    else len(tree.nodes)
+                )
                 self._stats["scanned_token_refs"] += positions.numel()
                 self._stats["candidate_refs"] += len(ranked)
                 self._stats["fallback_candidate_refs"] += len(

@@ -102,7 +102,16 @@ def score_rows(exp_dir: Path, task: str) -> list[dict[str, Any]]:
             [str(answer) for answer in row.get("answers", [])],
             task,
         )
-        scored.append({**row, "longbench_metric": metric, "longbench_score": score})
+        scored.append(
+            {
+                **row,
+                "runner_longbench_score": row.get(
+                    "runner_longbench_score", row.get("longbench_score")
+                ),
+                "longbench_metric": metric,
+                "longbench_score": score,
+            }
+        )
     return scored
 
 
@@ -146,6 +155,12 @@ def main() -> None:
 
     task = load_task(args.exp_dir, args.task)
     scored = score_rows(args.exp_dir, task)
+    # Keep the runner's pre-existing score for audit, while making the official
+    # LongBench-compatible score the canonical value consumed by aggregators.
+    canonical_path = args.exp_dir / "public_summary.json"
+    canonical_path.write_text(
+        json.dumps(scored, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     aggregate_rows = aggregate(scored)
     (args.exp_dir / "public_summary.longbench_official.json").write_text(
         json.dumps(scored, indent=2, ensure_ascii=False), encoding="utf-8"

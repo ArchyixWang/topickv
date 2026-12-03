@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "analysis": "offline_gqa_request_count_ablation",
+  "bootstrap_seed": 20261010,
+  "resamples": 10000,
+  "comparison": "Fixed per-head selections: uncoalesced requests versus KV-head union requests.",
+  "scope": "Counts exclude scans, padding, and CPU arithmetic. No disabled-component inference was run; quality and latency changes are not measured.",
+  "results": [
+    {
+      "model": "qwen",
+      "prompts": 80,
+      "uncoalesced_row_requests_per_decode_token": 4608.0,
+      "coalesced_row_requests_per_decode_token": 3233.486291415531,
+      "duplicate_request_reduction_percent": 29.828856523100455,
+      "ci95_reduction_percent": [
+        29.20874219214997,
+        30.43686126470746
+      ]
+    },
+    {
+      "model": "llama",
+      "prompts": 80,
+      "uncoalesced_row_requests_per_decode_token": 4096.0,
+      "coalesced_row_requests_per_decode_token": 3216.0853928195493,
+      "duplicate_request_reduction_percent": 21.482290214366472,
+      "ci95_reduction_percent": [
+        21.054696505600237,
+        21.92541027817024
+      ]
+    },
+    {
+      "model": "mistral",
+      "prompts": 80,
+      "uncoalesced_row_requests_per_decode_token": 4096.0,
+      "coalesced_row_requests_per_decode_token": 3344.933426458996,
+      "duplicate_request_reduction_percent": 18.336586268090915,
+      "ci95_reduction_percent": [
+        17.877257317607775,
+        18.80239877568556
+      ]
+    }
+  ]
+}

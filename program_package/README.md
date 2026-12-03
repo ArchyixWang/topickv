@@ -1,65 +1,40 @@
-# TopicKV Program Package
+# TopicKV program guide
 
-This package contains only the implementation and experiment code directly used
-by TopicKV. General utilities, unrelated model adapters, historical search
-scripts, remote-copy helpers, and unrelated baselines are excluded.
+The current implementation supports Qwen3, Llama, and Mistral experiments. Its core modules are synchronized with the local manuscript implementation as of December 3, 2026. The earlier `run_topickv_e2.py` and related analysis aliases are retained for historical artifacts.
 
-## Layout
+## Install and test
 
-```text
-program_package/
-|-- README.md
-|-- ENVIRONMENT.md
-`-- source/
-    |-- pyproject.toml
-    |-- topic_kv/       # topic segmentation, policies, trees, and traces
-    |-- kv_offload/     # KV storage, indexing, retrieval, and exact merging
-    |-- models/         # Qwen3 integration only
-    |-- scripts/        # experiment, scoring, summary, and audit entry points
-    `-- tests/          # focused TopicKV and retrieval tests
-```
-
-## Install
+From the repository root:
 
 ```bash
 cd program_package/source
-python -m pip install -e .
-```
-
-FlashInfer is optional. When it is unavailable or unsupported, the implementation
-uses the PyTorch attention and merge paths. Install a CUDA-compatible FlashInfer
-build separately when reproducing the accelerated configuration.
-
-## Main experiment entry points
-
-```bash
-python scripts/run_topic_trace.py --help
-python scripts/run_public_longbench.py --help
-python scripts/run_topickv_e2.py --help
-```
-
-The packaged runner is intentionally restricted to Qwen3, which is the model
-family used for the reported experiments.
-
-## Analysis entry points
-
-```bash
-python scripts/score_longbench_official.py --help
-python scripts/audit_b_sweep.py --help
-python scripts/audit_topickv_e1a.py --help
-python scripts/summarize_topickv_e1a.py --help
-python scripts/audit_topickv_e2.py --help
-python scripts/summarize_topickv_e2.py --help
-```
-
-## Tests
-
-After installing `pytest`, run the focused test set with:
-
-```bash
-cd program_package/source
+python -m pip install -e ".[test]"
 python -m pytest -q tests
 ```
 
-GPU execution still requires the external model checkpoint, benchmark data, and
-environment described in `ENVIRONMENT.md`.
+`source/README.md` is the package installation entry point. The main project guide is [the root README](../README.md), and recorded settings are in [ENVIRONMENT.md](ENVIRONMENT.md).
+
+## Main entry points
+
+| File under `source/` | Purpose |
+|---|---|
+| `topic_kv/hierarchical.py` | Shared region tree, semantic/key statistics, routing and candidate generation |
+| `kv_offload/retriever.py` | Per-query Top-K selection, GQA union, gather and retrieval accounting |
+| `kv_offload/offload_manager.py` | Offload lifecycle, CPU attention and CPU/GPU merge |
+| `scripts/run_topic_trace.py` | Single-prompt inference and trace collection |
+| `scripts/run_public_longbench.py` | Per-task evaluation using the shared inference path |
+| `scripts/run_cross_task_longbench_matrix.py` | Resumable manifest-defined matrix, official scoring and summaries |
+| `scripts/score_longbench_official.py` | Task scoring, including LongBench QA F1 |
+| `scripts/summarize_ispa2026.py` | CPU-only validation and recomputation from the compact 1,440-run table |
+| `scripts/summarize_cross_task_longbench.py` | Task-macro aggregation of newly generated results |
+| `scripts/audit_cross_task_longbench.py` | Matrix and configuration checks for newly generated results |
+
+The Mistral-7B experiment uses `--model-family mistral`, handled by the Llama-style decoder path in `run_topic_trace.py`. The separately named `ministral` adapter targets a different model family. Checkpoint compatibility is model-specific.
+
+## Configurations
+
+`source/configs/{qwen,llama,mistral}_cross_task_b4.json` preserve the experiment settings, source indices, and source-dataset hashes. The filenames retain the original experiment identifier `b4`; the selection budget is called **K** in the manuscript and documentation. Provenance paths inside the manifests record the original experiment locations; they are not extra required files for the matrix runner.
+
+The matrix runner expects local `qasper.jsonl`, `2wikimqa.jsonl`, `hotpotqa.jsonl`, and `multifieldqa_en.jsonl` files. Paths passed to `--model-path`, `--dataset-dir`, and `--output-dir` should be absolute.
+
+Source synchronization details and local checks are recorded in [VALIDATION.md](VALIDATION.md). Cluster credentials, remote-management helpers, model weights and generated run directories are outside this program package.

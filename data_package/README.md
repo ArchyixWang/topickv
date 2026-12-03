@@ -1,4 +1,10 @@
-# TopicKV Data Package
+# TopicKV data package
+
+The current three-model results are documented in [ispa2026/README.md](ispa2026/README.md). That directory contains 1,440 compact numerical run records, task and model summaries, and the GQA counting ablation.
+
+The experiments below are preserved from the earlier Qwen-only artifact. Their table/figure numbers and selection-budget notation refer to that version.
+
+# Earlier Qwen-only data artifacts
 
 ## 1. Manuscript-to-file map
 

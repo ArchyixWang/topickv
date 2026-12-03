@@ -1,0 +1,25 @@
+﻿model,baseline,metric,topic_minus_baseline,ci95_low,ci95_high,lower_count,equal_count,higher_count,note
+qwen,full_attention,score,-0.003006779266730621,-0.018054313033028208,0.01046472602198774,7,66,7,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+qwen,full_attention,cpu_kv_rows_per_decode_token,3233.48629141553,3204.8751010893366,3262.0716097140867,0,0,80,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+qwen,hnsw_control,score,0.001996435011251462,-0.003551020408163269,0.008657035688769433,2,76,2,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+qwen,hnsw_control,cpu_kv_rows_per_decode_token,-295.52001728889616,-316.8806676708529,-273.76893020060413,80,0,0,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+qwen,magicpig_l8_k90,score,0.10844824924905261,0.060193805739475185,0.16057523347825914,6,50,24,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+qwen,magicpig_l8_k90,cpu_kv_rows_per_decode_token,-1354.2419481217348,-1383.2218605263663,-1326.2512251213084,80,0,0,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+qwen,flat_page,score,0.0019642857142857136,0.0,0.005714285714285713,0,78,2,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+qwen,flat_page,cpu_kv_rows_per_decode_token,-28.407317736018335,-36.82796254682759,-20.467127861240137,67,0,13,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+llama,full_attention,score,0.004193957321213373,-0.01085539296768413,0.019334164463738052,4,71,5,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+llama,full_attention,cpu_kv_rows_per_decode_token,3216.085392819549,3197.8588264000937,3233.8961037484023,0,0,80,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+llama,hnsw_control,score,0.005838815789473685,0.0,0.017516447368421055,0,79,1,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+llama,hnsw_control,cpu_kv_rows_per_decode_token,-160.77225038347981,-173.9975880119461,-148.1767522010046,80,0,0,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+llama,magicpig_l8_k90,score,0.07866923868759418,0.033482658496598684,0.13001694877029316,9,53,18,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+llama,magicpig_l8_k90,cpu_kv_rows_per_decode_token,-861.3770773371601,-879.1291444337597,-843.6960843973372,80,0,0,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+llama,flat_page,score,-0.001514224847520503,-0.013194552716372964,0.009942519522105116,3,76,1,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+llama,flat_page,cpu_kv_rows_per_decode_token,-8.579775845378174,-12.415411625048238,-4.768694683975484,53,0,27,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+mistral,full_attention,score,0.012154416708430612,-0.013419483359461767,0.0372734826023571,9,53,18,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+mistral,full_attention,cpu_kv_rows_per_decode_token,3344.933426458995,3325.6015076144176,3364.399502336197,0,0,80,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+mistral,hnsw_control,score,-0.0042355104300699,-0.011021047139799654,0.0012932161587708804,5,71,4,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+mistral,hnsw_control,cpu_kv_rows_per_decode_token,-139.0924208226071,-148.29462464457055,-130.69746229677799,80,0,0,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+mistral,magicpig_l8_k90,score,0.1095913938749301,0.05625860048846275,0.1673966132954511,6,40,34,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+mistral,magicpig_l8_k90,cpu_kv_rows_per_decode_token,-734.5760349950958,-753.3732352665415,-716.392501158424,80,0,0,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+mistral,flat_page,score,-0.004729331442791443,-0.01814300898301073,0.006977639233831188,5,73,2,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction
+mistral,flat_page,cpu_kv_rows_per_decode_token,-5.716688768601875,-10.78664143828084,-0.8309213714722841,50,0,30,Exploratory pointwise paired task-stratified bootstrap; no equivalence test or multiplicity correction

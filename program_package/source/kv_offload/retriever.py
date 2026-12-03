@@ -114,7 +114,7 @@ class KVRetriever:
                 time.perf_counter() - topic_t0
             )
 
-        # Search every query head independently before the GQA-aware union.
+        # Search every query head independently, matching Algorithm 2 in HiKV.
         def search_head(kv_head_idx):
             candidate_k = self.top_k_per_head
             if returns_all_tokens:

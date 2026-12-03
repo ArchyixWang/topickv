@@ -86,7 +86,7 @@ class LayerHeadIndex:
             )
             return BucketEntry(hnsw=index, num_tokens=n)
 
-        # The index uses per-head quantile boundaries, not equal-width
+        # HiKV Algorithm 1 uses per-head quantile boundaries, not equal-width
         # norm ranges. Quantiles keep the HNSW subindices balanced when the
         # key-norm distribution is skewed.
         quantiles = torch.linspace(0.0, 1.0, num_buckets + 1)
@@ -137,7 +137,7 @@ class LayerHeadIndex:
                 for label, distance in zip(query_labels, query_distances):
                     token_idx = int(label)
                     # hnswlib IP distance is 1 - cosine for normalized vectors.
-                    # Re-score across norm buckets with midpoint * cosine.
+                    # HiKV re-scores across norm buckets with midpoint * cosine.
                     score = float(mid_norm) * (1.0 - float(distance))
                     previous = token_scores[query_idx].get(token_idx)
                     if previous is None or score > previous:

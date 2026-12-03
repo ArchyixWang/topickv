@@ -1,0 +1,355 @@
+import logging
+import os
+import time
+from dataclasses import dataclass
+from typing import Literal, Optional
+
+import torch
+from transformers import AutoTokenizer, Mistral3ForConditionalGeneration
+
+from kv_offload import HybridKVCacheManager
+from models.utils import apply_rotary_emb, sample_token
+
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+)
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class MinstralInferenceConfig:
+    model_path: str = os.environ.get("MINISTRAL_MODEL_PATH", "")
+    device: str = "cuda" if torch.cuda.is_available() else "cpu"
+    dtype: torch.dtype = torch.bfloat16
+
+    max_batch_size: int = 1
+    max_seq_len: int = 4096
+
+    offload_ratio: float = 0.9
+    top_k_per_head: int = 8
+    num_norm_buckets: int = 10
+    hnsw_M: int = 16
+    hnsw_ef_construction: int = 100
+    hnsw_ef_search: int = 50
+    hnsw_random_seed: int = 100
+    hnsw_num_threads: int = 1
+    hnsw_build_workers: int = 1
+    hnsw_reuse_cache: bool = False
+    offload_strategy: Literal["middle", "random", "first"] = "middle"
+
+    temperature: float = 0.7
+    top_p: float = 0.9
+    top_k: int = 50
+
+
+class MinstralInference:
+    def __init__(self, config: MinstralInferenceConfig):
+        self.config = config
+        self.device = torch.device(config.device)
+
+        logger.info(f"Loading model from {config.model_path}")
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            config.model_path, trust_remote_code=True
+        )
+        self.model = Mistral3ForConditionalGeneration.from_pretrained(
+            config.model_path,
+            dtype=config.dtype,
+            device_map=config.device,
+            trust_remote_code=True,
+        )
+        self.model.eval()
+
+        # Ministral3 is a vision-language model; text decoder lives in model.model.language_model
+        self.lm = self.model.model.language_model  # Ministral3Model
+        text_config = self.lm.config
+
+        self.num_layers = text_config.num_hidden_layers
+        self.num_attention_heads = text_config.num_attention_heads
+        self.num_kv_heads = getattr(
+            text_config, "num_key_value_heads", self.num_attention_heads
+        )
+        self.head_dim = text_config.head_dim
+        self.hidden_size = text_config.hidden_size
+        self.vocab_size = text_config.vocab_size
+
+        self.kv_cache = HybridKVCacheManager(
+            num_layers=self.num_layers,
+            num_kv_heads=self.num_kv_heads,
+            head_dim=self.head_dim,
+            max_batch_size=config.max_batch_size,
+            max_seq_len=config.max_seq_len,
+            dtype=config.dtype,
+            device=self.device,
+            offload_ratio=config.offload_ratio,
+            top_k_per_head=config.top_k_per_head,
+            num_norm_buckets=config.num_norm_buckets,
+            hnsw_M=config.hnsw_M,
+            hnsw_ef_construction=config.hnsw_ef_construction,
+            hnsw_ef_search=config.hnsw_ef_search,
+            hnsw_random_seed=config.hnsw_random_seed,
+            hnsw_num_threads=config.hnsw_num_threads,
+            hnsw_build_workers=config.hnsw_build_workers,
+            hnsw_reuse_cache=config.hnsw_reuse_cache,
+        )
+
+        logger.info(
+            f"Model loaded: {self.num_layers} layers, {self.num_attention_heads} attention heads, "
+            f"{self.num_kv_heads} KV heads, head_dim={self.head_dim}, hidden_size={self.hidden_size}\n"
+            f"KV offload: ratio={config.offload_ratio}, top_k_per_head={config.top_k_per_head}"
+        )
+
+    def _forward_layer(
+        self,
+        hidden_states: torch.Tensor,
+        layer_idx: int,
+        is_prefill: bool = False,
+    ) -> torch.Tensor:
+        """
+        Args:
+            hidden_states: [batch_size, seq_len, hidden_size]
+        Returns:
+            output: [batch_size, seq_len, hidden_size]
+        """
+        batch_size, seq_len, _ = hidden_states.shape
+        layer = self.lm.layers[layer_idx]
+
+        residual = hidden_states
+
+        # Pre-attention RMSNorm
+        hidden_states = layer.input_layernorm(hidden_states)
+
+        # ---- Self-Attention ----
+        attn = layer.self_attn
+
+        hidden_shape = (batch_size, seq_len, -1, self.head_dim)
+
+        # Ministral has no q_norm/k_norm unlike Qwen3
+        query_states = attn.q_proj(hidden_states).view(hidden_shape).transpose(1, 2)
+        # query_states: [batch, num_heads, seq_len, head_dim]
+
+        key_states = attn.k_proj(hidden_states).view(hidden_shape).transpose(1, 2)
+        # key_states: [batch, num_kv_heads, seq_len, head_dim]
+
+        value_states = attn.v_proj(hidden_states).view(hidden_shape).transpose(1, 2)
+        # value_states: [batch, num_kv_heads, seq_len, head_dim]
+
+        # RoPE：position 从当前 cache 长度开始
+        kv_seq_len = self.kv_cache.get_seq_len(layer_idx=layer_idx) + seq_len
+        position_ids = torch.arange(
+            kv_seq_len - seq_len,
+            kv_seq_len,
+            dtype=torch.long,
+            device=hidden_states.device,
+        ).unsqueeze(0)
+        cos, sin = self.lm.rotary_emb(hidden_states, position_ids)
+        query_states, key_states = apply_rotary_emb(query_states, key_states, cos, sin)
+
+        if is_prefill:
+            attn_output = self.kv_cache.prefill(
+                layer_idx, query_states, key_states, value_states
+            )
+            # attn_output: [1, seq_len, num_heads, head_dim]
+
+        else:
+            self.kv_cache.append_kv(layer_idx, key_states, value_states)
+
+            attn_output = self.kv_cache.decode(
+                layer_idx=layer_idx,
+                query=query_states,
+                num_q_heads=self.num_attention_heads,
+            )
+            # attn_output: [1, 1, num_heads, head_dim]
+
+        # ---- Reshape 回 [batch, seq_len, hidden_size] ----
+        attn_output = attn_output.view(
+            batch_size, seq_len, self.num_attention_heads * self.head_dim
+        )
+
+        # Output projection
+        attn_output = attn.o_proj(attn_output)
+
+        # Residual
+        hidden_states = residual + attn_output
+
+        # MLP
+        residual = hidden_states
+        hidden_states = layer.post_attention_layernorm(hidden_states)
+        hidden_states = layer.mlp(hidden_states)
+        hidden_states = residual + hidden_states
+
+        return hidden_states
+
+    def prefill(self, input_ids: torch.Tensor) -> torch.Tensor:
+        batch_size, seq_len = input_ids.shape
+        logger.info(f"Prefill: processing {seq_len} tokens")
+
+        with torch.no_grad():
+            hidden_states = self.lm.embed_tokens(input_ids)
+
+            for layer_idx in range(self.num_layers):
+                hidden_states = self._forward_layer(
+                    hidden_states, layer_idx, is_prefill=True
+                )
+
+            self.kv_cache.set_prefill_hidden_states(hidden_states)
+            hidden_states = self.lm.norm(hidden_states[:, -1:, :])
+            logits = self.model.lm_head(hidden_states)
+
+        return logits
+
+    def decode_step(self, token_id: torch.Tensor) -> torch.Tensor:
+        """
+        Args:
+            token_id: [batch_size, 1]
+        Returns:
+            logits: [batch_size, 1, vocab_size]
+        """
+        with torch.no_grad():
+            hidden_states = self.lm.embed_tokens(token_id)
+
+            for layer_idx in range(self.num_layers):
+                hidden_states = self._forward_layer(
+                    hidden_states, layer_idx, is_prefill=False
+                )
+
+            self.kv_cache.set_decode_hidden_state(hidden_states)
+            hidden_states = self.lm.norm(hidden_states)
+            logits = self.model.lm_head(hidden_states)
+
+        return logits
+
+    @torch.no_grad()
+    def generate(
+        self,
+        prompt: str,
+        max_new_tokens: int = 100,
+        temperature: Optional[float] = None,
+        top_p: Optional[float] = None,
+        top_k: Optional[int] = None,
+        stream: bool = False,
+    ) -> str:
+        temperature = (
+            temperature if temperature is not None else self.config.temperature
+        )
+        top_p = top_p if top_p is not None else self.config.top_p
+        top_k = top_k if top_k is not None else self.config.top_k
+
+        self.kv_cache.clear()
+
+        # Tokenize
+        messages = [{"role": "user", "content": prompt}]
+        tokenized = self.tokenizer.apply_chat_template(
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_tensors="pt",
+        )
+        input_ids = tokenized.input_ids.to(self.device)
+
+        logger.info(f"Input: {prompt}")
+        logger.info(f"Input tokens: {input_ids.shape[1]}")
+
+        # ---- Prefill ----
+        prefill_start = time.time()
+        logits = self.prefill(input_ids)
+        prefill_time = time.time() - prefill_start
+        logger.info(f"Prefill completed in {prefill_time:.3f}s")
+
+        # ---- KV Offload：prefill 后将中间部分 KV 卸载到 CPU 并建立分层索引 ----
+        if self.config.offload_ratio > 0:
+            offload_start = time.time()
+            self.kv_cache.trigger_offload(strategy=self.config.offload_strategy)
+            offload_time = time.time() - offload_start
+            logger.info(f"KV offload completed in {offload_time:.3f}s")
+            self.kv_cache.print_statistics()
+
+        # 第一个生成的 token
+        next_token_logits = logits[:, -1, :]
+        next_token = sample_token(next_token_logits, temperature, top_p, top_k)
+        generated_tokens = [next_token.item()]
+
+        if stream:
+            print(
+                self.tokenizer.decode([next_token.item()], skip_special_tokens=True),
+                end="",
+                flush=True,
+            )
+
+        # ---- Decode loop ----
+        decode_start = time.time()
+        for i in range(max_new_tokens - 1):
+            token_input = next_token.unsqueeze(-1)
+            logits = self.decode_step(token_input)
+
+            next_token_logits = logits[:, -1, :]
+            next_token = sample_token(next_token_logits, temperature, top_p, top_k)
+            generated_tokens.append(next_token.item())
+
+            if stream:
+                print(
+                    self.tokenizer.decode(
+                        [next_token.item()], skip_special_tokens=True
+                    ),
+                    end="",
+                    flush=True,
+                )
+
+            if next_token.item() == self.tokenizer.eos_token_id:
+                logger.info(f"EOS reached at step {i + 1}")
+                break
+
+            if (i + 1) % 10 == 0:
+                logger.debug(f"Generated {i + 1} tokens")
+
+        decode_time = time.time() - decode_start
+        tokens_per_sec = len(generated_tokens) / decode_time if decode_time > 0 else 0
+
+        if stream:
+            print()
+
+        logger.info(
+            f"Decode: {len(generated_tokens)} tokens in {decode_time:.3f}s ({tokens_per_sec:.2f} tokens/s)"
+        )
+
+        generated_text = self.tokenizer.decode(
+            generated_tokens, skip_special_tokens=True
+        )
+
+        return generated_text
+
+
+def main():
+    config = MinstralInferenceConfig(
+        temperature=0.7,
+        top_p=0.9,
+        top_k=50,
+        offload_ratio=0.9,
+        top_k_per_head=5,
+        offload_strategy="middle",
+    )
+
+    logger.info("Initializing Ministral Inference Engine (with KV Offload)")
+    engine = MinstralInference(config)
+
+    prompt = "hello"
+    with open("prompt.txt", "r") as f:
+        prompt = f.read()
+
+    logger.info("\n" + "=" * 70)
+    logger.info("Starting Generation")
+    logger.info("=" * 70)
+
+    result = engine.generate(
+        prompt=prompt,
+        max_new_tokens=100,
+        stream=True,
+    )
+
+    print("\n" + "=" * 70)
+    print("Complete Result:")
+    print("=" * 70)
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
