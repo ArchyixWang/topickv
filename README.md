@@ -4,7 +4,20 @@
 
 TopicKV retrieves a bounded set of CPU-resident keys and values during autoregressive decoding. It combines a shared hierarchy of contiguous token regions, semantic routing, exact query–key reranking, and grouped-query-attention (GQA) deduplication. CPU attention is merged with GPU-local attention over the retained support.
 
-This repository contains the implementation, three-model experiment configurations, tests, and compact numerical records for the ISPA 2026 manuscript. The December 2026 update supersedes the earlier Qwen-only artifact as the main entry point.
+This repository provides the implementation, experiment configurations, tests, and compact numerical records for the following paper.
+
+## Paper and conference
+
+**TopicKV: Topic-Aware Hierarchical KV Cache Offloading for Long-Context LLM Inference**
+
+Yixin Wang, Pengcheng Wang, Zijian Zhang, Lingyu Niu, Zheng Zheng, Yujie Li, and Jing Wang.  
+East China Normal University, Shanghai, China.
+
+- **Conference:** 24th International Symposium on Parallel and Distributed Processing with Applications (**ISPA 2026**).
+- **Paper category:** Accepted Full Regular Paper.
+- **Location:** Kuala Lumpur, Malaysia.
+- **Conference dates:** December 27, 2026 – January 2, 2027.
+- **Conference website:** [ISPA 2026](https://ieee-ai-for-science.org/2026/ispa/).
 
 ## Method
 
@@ -13,10 +26,6 @@ This repository contains the implementation, three-model experiment configuratio
 3. Rerank candidates with the original query–key scores and select Top-K independently for each query head.
 4. Union selected positions across query heads sharing a KV head, then gather each retained KV row for CPU attention.
 5. Merge CPU and GPU attention outputs using their log-sum-exp states.
-
-![TopicKV CPU–GPU architecture](docs/images/topic_kv_overview_original.png)
-
-![Shared tree construction](docs/images/topic_tree_construction_original.png)
 
 ## Reported results
 
@@ -45,8 +54,6 @@ program_package/
   README.md
 data_package/
   ispa2026/         # current 1,440-run numerical records and summaries
-  ...               # preserved earlier Qwen-only experiments
-docs/images/        # author-provided method diagrams
 ```
 
 ## Install
@@ -94,7 +101,3 @@ python -m pytest -q tests
 ```
 
 See the [program guide](program_package/README.md) for individual entry points and the [validation report](program_package/VALIDATION.md) for checks actually performed during this update. Full GPU inference was not rerun as part of the repository refresh.
-
-## Earlier artifacts
-
-The original budget sweep and semantic-routing ablation remain under `data_package/`. Their original tables, budgets, and experiment identifiers belong to the earlier Qwen-only experiments. Use `data_package/ispa2026/` and `source/configs/` for the current three-model manuscript results.
